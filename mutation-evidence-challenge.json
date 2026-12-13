@@ -1,0 +1,113 @@
+{
+  "recordedAt": "2026-12-13T08:31:45.905Z",
+  "baselinePassed": true,
+  "baselineArtifactSha256": "c560693ceda0dff13f52e933b9691d787a99ac4fa3800e79e6bb14e7089cbecc",
+  "sourceSha256": "22a3a8c223265ef2fa402dd1b2892f226dd7cf76b527367a4843c63660635265",
+  "mutations": [
+    {
+      "name": "exact match inverted",
+      "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
+      "mutantArtifactSha256": "4d50741c1ec2d3ea5b236e4c0b5b229119532df6cb610139dd8513e98411183b",
+      "killed": true
+    },
+    {
+      "name": "every allowed vector accepted",
+      "owner": "rejects a wrong allowed vector rather than accepting consistency alone",
+      "mutantArtifactSha256": "655d9069989ae82e2180d5896e534fdd43bfbbd77702e8d5b8945ef42f18be1d",
+      "killed": true
+    },
+    {
+      "name": "nine-byte recovery accepted",
+      "owner": "fails closed on malformed, out-of-range and zero vectors",
+      "mutantArtifactSha256": "ab32ae84264fc738b4a910d3f122db3654a904d850db9d1f10d76d3ba98350a6",
+      "killed": true
+    },
+    {
+      "name": "coefficient range guard disabled",
+      "owner": "fails closed on malformed, out-of-range and zero vectors",
+      "mutantArtifactSha256": "da8db069754c59ac161310cf487fcd7fb309d589a8379a2f1d67a941256e52b0",
+      "killed": true
+    },
+    {
+      "name": "zero vector accepted",
+      "owner": "fails closed on malformed, out-of-range and zero vectors",
+      "mutantArtifactSha256": "3859af0e3ad38fd6a10a698876e2f0897fc21860c9a730880911f9e01f26ded9",
+      "killed": true
+    },
+    {
+      "name": "noisy relations substituted",
+      "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
+      "mutantArtifactSha256": "f64c936bbd8d92ed29d61d3527f0f8d8a812c9b87d6428fc0915e9f85f1627c7",
+      "killed": true
+    },
+    {
+      "name": "instance seed shifted",
+      "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
+      "mutantArtifactSha256": "da502cc790df364eb2e8117b09dd948ab25eb12437d9d52df8ae182294cbf9ac",
+      "killed": true
+    },
+    {
+      "name": "relation seed shifted",
+      "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
+      "mutantArtifactSha256": "ce1e6a0e0b61a2737a2d7ea36b8dd81e8727e477770c3c0f056e05c56802aeb3",
+      "killed": true
+    },
+    {
+      "name": "last relation omitted",
+      "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
+      "mutantArtifactSha256": "e33bded8f3d78b3fd7419bd405527a1dc1205c0bea1386a6c249aff42f7ba2bf",
+      "killed": true
+    },
+    {
+      "name": "wire chunk boundary changed",
+      "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
+      "mutantArtifactSha256": "8691e31bec1eacad55684b525bf6afda51bea89e10a4a772e7162108b9279cc4",
+      "killed": true
+    },
+    {
+      "name": "signed relation packing corrupted",
+      "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
+      "mutantArtifactSha256": "ba766063ba5c029dff15371d354165f080fe092b720bee52f4d46f5afc1ffc49",
+      "killed": true
+    },
+    {
+      "name": "hidden secret leaked by info",
+      "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
+      "mutantArtifactSha256": "49dac9f8c84fde09b52344967d13710a72940096d8ea7f5cecf1e23608d2df42",
+      "killed": true
+    },
+    {
+      "name": "second relation query permitted",
+      "owner": "fails closed on invalid and repeated oracle calls",
+      "mutantArtifactSha256": "658cc1d6e0afb67bebe76b433a39e34de8180b76678047c4bd144504c33574c7",
+      "killed": true
+    },
+    {
+      "name": "relations argument ignored",
+      "owner": "fails closed on invalid and repeated oracle calls",
+      "mutantArtifactSha256": "163be18de9a8a64382fa18362ad7899efda951a6d0063f12ab63a41c392aaae6",
+      "killed": true
+    },
+    {
+      "name": "info argument ignored",
+      "owner": "fails closed on invalid and repeated oracle calls",
+      "mutantArtifactSha256": "fae57bc72dd0a7952874989c215f77b94199d3bf30391ea008410b3e334a2d03",
+      "killed": true
+    },
+    {
+      "name": "short random sample accepted",
+      "owner": "requires an exact eight-byte random sample from the platform",
+      "mutantArtifactSha256": "ff8f9a8c3a19feef0d85e9114a8e42dfe526e9ff704b7c4a5733d1df4559dadd",
+      "killed": true
+    },
+    {
+      "name": "signed recovery decoding shifted",
+      "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
+      "mutantArtifactSha256": "fd2b7f2153ff1046b82d1636a89fa9f80a5313fa3530e989795dd634dec884ba",
+      "killed": true
+    }
+  ],
+  "restored": true,
+  "restoredArtifactSha256": "c560693ceda0dff13f52e933b9691d787a99ac4fa3800e79e6bb14e7089cbecc",
+  "allKilled": true
+}
