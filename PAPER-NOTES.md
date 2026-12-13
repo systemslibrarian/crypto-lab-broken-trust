@@ -108,7 +108,7 @@ the exact setting. († = 4/5 rather than 5/5 keys.) "Survives 45% noise" is rea
 import { makeToyInstance, makeRelations, hillClimb, score } from './src/model';
 const inst = makeToyInstance(1);
 const rels = makeRelations(inst, 4000, 0, 113);
-score(inst.secret, rels);                        // 0 — zero exactly at the true key
+score(inst.secret, rels);                        // 0 at the true key; finite consistency is exact-checked separately
 const res = hillClimb(rels, { n: 8, q: 257, bound: 3, seed: 8 });
 res.converged && res.best;                        // true; === inst.secret (recovered)
 ```

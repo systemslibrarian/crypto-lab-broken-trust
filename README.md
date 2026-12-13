@@ -20,7 +20,7 @@ the defense. The attack line (Liu et al., Damm et al.) shows the defense collaps
 once an attacker learns **even one bit of the per-signature masking randomness**:
 each leaked bit becomes an **informative relation** on a secret subkey. The paper
 then (1) builds a **verification routine** that scores a candidate subkey using
-*only* those relations — zero exactly at the true key, no lattice reduction — and
+*only* those relations — the true key has zero score, no lattice reduction — and
 (2) descends that score with a **multi-tier hill-climbing optimizer**. It recovers
 subkeys from **5,000–35,000 noiseless relations** (a **37–68× reduction** over
 prior work). In separate preliminary noisy experiments on ML-DSA-44 and -87,
@@ -35,10 +35,14 @@ This repo is a **hybrid**:
   key **the demo generated itself**, purely to make the *dynamics* visible.
 - A **paper-data overlay** (`src/paperData.ts`) that replays the paper's measured
   real-scale results so the toy is shown to be a faithful miniature, not a cartoon.
+- A **Challenge** where students write `recover(oracle) -> bytes` in Python,
+  run it against fresh 5,000-relation toy games, and download the matching
+  dependency-free home-practice kit.
 
-It is **leakage-assisted subkey recovery via local optimization** — a
-**leakage + optimization** result, **not a fault-injection attack**, and **not** an
-attack tool. No real ML-DSA key, no real signatures, no captured side channel. The
+It is **leakage-assisted subkey recovery via local optimization** and **not** an
+attack tool. This page injects no fault; the source model permits passive side
+channels or deterministic stuck-at faults as possible origins of the leakage.
+No real ML-DSA key, no real signatures, no captured side channel. The
 honesty bridge is explicit throughout: every **toy · illustrative** number is
 badged distinctly from every **paper-measured** number.
 
@@ -78,6 +82,24 @@ ML-DSA-65's.
 - **Deep-linkable state** with a **Copy link** button, keyboard + screen-reader
   support, colorblind-safe palettes, and `prefers-reduced-motion` support throughout.
 
+## Exhibits
+
+1. **Live readout and multi-tier descent** — inspect the current candidate, score,
+   refinement tier and exact toy outcome.
+2. **Relation microscope** — recompute one public ternary threshold relation by hand.
+3. **Score landscape** — move the starting candidate and watch local optimization.
+4. **Run-N trials** — measure recovery across fresh toy secrets and relation sets.
+5. **Mechanism and contrast** — compare no leakage with an informative score.
+6. **Toy-to-paper overlay** — keep the dimension-eight reconstruction separate
+   from the paper's ML-DSA experiments.
+7. **Paper-scale results and noise explorer** — inspect the cited parameter-set
+   counts, reductions and preliminary noisy setting.
+8. **Implications and defenses** — track subkey scope, leakage origins and the
+   assumptions behind high-order masking.
+9. **Challenge** — write `recover(oracle) -> bytes` in Python, run it against
+   fresh 5,000-relation games, share source-only links and download the kit.
+10. **Further reading** — follow the exact papers supporting each exhibit.
+
 ## When to Use It
 
 - To build intuition for **why one leaked masking bit is catastrophic** even though
@@ -101,16 +123,17 @@ ceiling to watch it stall. The **Copy link** button grabs the URL for the curren
 ## What Can Go Wrong
 
 - Leaking even a single bit of the per-signature masking randomness — for example through a side channel — turns each signature into an informative relation on a secret subkey, and the rejection-sampling independence that protects ML-DSA in the clean case no longer holds.
-- Because a candidate subkey can be scored using only the leaked relations (zero at the true key, no lattice reduction required), any implementation that leaks must assume the secret sits at a findable global minimum.
+- Because a candidate subkey can be scored using only the leaked relations (the true key has zero score, no lattice reduction required), enough informative relations can make the secret findable. A finite zero establishes consistency with those records; the Challenge separately checks exact recovery.
 - The recovery tolerates substantial noise on the leaked bits: the cited paper's preliminary ML-DSA-44/-87 experiments still succeed at ~45% noise, but require 2–6.5 million relations (and do not evaluate ML-DSA-65). An implementation that is only "mostly" constant-time or partially leaky is therefore not safe, but the 45% result must not be confused with the 5,000–35,000-relation noiseless result.
 - Mistaking the toy engine's qualitative dynamics for real-scale cost: the in-browser run recovers a dimension-8 key the demo generated itself, not a real ML-DSA key, and the paper's relation counts and reduction factors are the load-bearing numbers.
+- Treating one recovered subkey as the whole signing key: it supplies a strong hint and reduces the remaining lattice problem, but does not automatically reveal every ML-DSA secret component.
 - [ElGhamrawy et al., ePrint 2026/2091 (September 22, 2026)](https://eprint.iacr.org/2026/2091) present a separate leakage-assisted ILWE analysis of ML-DSA signing with a noise-free signature-count estimate. It is not this lab's one-bit masking-randomness experiment, and its signature counts must not be substituted for this toy's relation count or the earlier paper's estimates. Both need leaked information; neither shows a generic break of ML-DSA from public signatures alone.
 
 ## Real-World Usage
 
 - ML-DSA (FIPS 204) is the primary NIST post-quantum digital signature standard, intended for code signing, firmware updates, certificates, and protocol authentication.
 - It is being integrated into TLS, PKI, and software-supply-chain trust as a post-quantum replacement for (or hybrid alongside) classical signatures like Ed25519 and RSA.
-- The masking-randomness side-channel concern this demo illustrates is exactly why constant-time, leakage-resistant implementations are emphasized for deployed ML-DSA and lattice signatures generally.
+- The masking-randomness concern this demo illustrates is why deployed ML-DSA needs leakage-resistant implementation work, including high-order masked randomness generation and rejection sampling within a stated probing/composition model.
 
 ## How to Run Locally
 
@@ -119,6 +142,17 @@ git clone https://github.com/systemslibrarian/crypto-lab-broken-trust
 cd crypto-lab-broken-trust
 npm install
 npm run dev
+```
+
+## Python Challenge kit
+
+The downloadable `python/` kit mirrors the browser game without dependencies. It
+contains the oracle, shared fixture, starter, worked solution, runner, tests and
+the same byte helpers available in the browser.
+
+```bash
+python3 python/run_game.py python/solutions/multitier_recover.py --trials 20
+python3 -m unittest discover -s python/tests -v
 ```
 
 ## Related Demos
@@ -134,9 +168,19 @@ npm run dev
 npm test        # run the pinned toy invariants + paper-transcription guards
 npm run build   # production build into dist/
 npm run preview # preview the production build
+npm run test:a11y # production browser, claims and accessibility suite
 ```
 
-Requires Node 20+. No runtime dependencies.
+The rollout adds 49 Vitest checks, 5 dependency-free Python-kit checks and 37
+production-browser checks. Requires Node 20+.
+
+## Primary Sources
+
+- **Mechanism explainer.** Yuejun Liu, Yongbin Zhou, Shuo Sun, Tianyu Wang, Rui Zhang and Jingdian Ming, “On the Security of Lattice-Based Fiat-Shamir Signatures in the Presence of Randomness Leakage,” *IEEE Transactions on Information Forensics and Security*, 16, 2021, pp. 1868–1879. [doi:10.1109/tifs.2020.3045904](https://doi.org/10.1109/tifs.2020.3045904)
+- **Mechanism and Challenge.** Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures,” *Lecture Notes in Computer Science*, 2025, pp. 284–316. [doi:10.1007/978-3-031-91820-9_10](https://doi.org/10.1007/978-3-031-91820-9_10)
+- **Live descent, paper results and Challenge.** Carsten Schubert, Niklas Julius Müller, Jean-Pierre Seifert and Marian Margraf, “Descent into Broken Trust: Uncovering ML-DSA Subkeys with Scarce Leakage and Local Optimization,” *IACR Cryptology ePrint Archive*, Report 2026/472, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/472)
+- **Noisy-leakage update.** Niklas Paskarbeit, Carsten Schubert, Marian Margraf and Jean-Pierre Seifert, “Statistical Inference from Noisy Randomness Leakage for ML-DSA Attacks,” *IACR Cryptology ePrint Archive*, Report 2026/1712, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/1712)
+- **Implications and defenses.** Jean-Sébastien Coron, François Gérard, Tancrède Lepoint, Matthias Trannoy and Rina Zeitoun, “Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium,” *IACR Transactions on Cryptographic Hardware and Embedded Systems*, 2024(4), 2024, pp. 335–354. [doi:10.46586/tches.v2024.i4.335-354](https://doi.org/10.46586/tches.v2024.i4.335-354)
 
 ## Part of the Crypto-Lab Suite
 

@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:a11y": "playwright test",
+    "test:python": "python3 -m unittest discover -s python/tests -v",
     "deploy": "gh workflow run deploy.yml --repo systemslibrarian/crypto-lab-broken-trust --ref main",
     "test:publish-request": "node --test tests/publish-request.node.mjs"
   },
@@ -30,5 +31,8 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8"
   }
 }

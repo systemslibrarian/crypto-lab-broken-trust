@@ -213,6 +213,28 @@ test('no WCAG A/AA violations with the guided tour open', async ({ page }) => {
   await scan(page, 'dark / guided tour, second step');
 });
 
+for (const width of [1280, 380] as const) {
+  test(`Challenge result and error states have no WCAG A/AA violations at ${width}px`, async ({ page }) => {
+    test.setTimeout(300_000);
+    await useReducedMotion(page);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('./#challenge');
+    await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+    const disclosure = page.locator('#student-worked');
+    if ((await disclosure.getAttribute('open')) === null) await disclosure.locator('summary').click();
+    await page.locator('#student-load-worked').click();
+    await page.locator('#student-step').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 180_000 });
+    await revealAll(page);
+    await scan(page, `Challenge complete and Further reading visible / ${width}px`);
+
+    await page.locator('#student-code').fill("def recover(oracle) -> bytes:\n    raise ValueError('student boom')\n");
+    await page.locator('#student-step').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+    await scan(page, `Challenge error and Further reading visible / ${width}px`);
+  });
+}
+
 // The two ways the demo can fail — too few leaks to finish the descent, and
 // noise past the toy's ceiling so the minimum stops marking the key — repaint
 // the verdict, the candidate cells and the contrast note in their alarm styling.

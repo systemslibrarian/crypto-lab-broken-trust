@@ -21,8 +21,9 @@
  *   leaked bit, paired with public signature data, becomes an *informative
  *   relation* constraining a secret subkey. The paper's contribution is a
  *   verification routine that SCORES a candidate subkey using only those
- *   relations (no other secret component, no lattice reduction), reaching ZERO
- *   exactly at the true key, plus a multi-tier hill-climbing optimizer that
+ *   relations (no other secret component, no lattice reduction), giving the
+ *   true key score ZERO and isolating it with enough relations under the stated
+ *   model, plus a multi-tier hill-climbing optimizer that
  *   descends that score to the key — and which still works under heavy noise.
  *
  * HOW THE TOY MIRRORS THAT.
@@ -34,8 +35,9 @@
  *     [q/2, q). That is one halfspace constraint on `s`, the toy analogue of
  *     "one leaked bit of masking randomness gives one relation on the subkey."
  *   - `score(candidate, relations)` counts relations whose predicted bit differs
- *     from the observed bit. With noiseless relations it is ZERO exactly at the
- *     true key and grows with distance from it — a hill you can roll down. Under
+ *     from the observed bit. With noiseless relations the true key is always ZERO;
+ *     a finite zero means consistency, and enough relations distinguish wrong
+ *     candidates with high probability — a hill you can roll down. Under
  *     noise it is the count-based variant the paper uses in its noisy setting.
  *   - `hillClimb` is multi-tier local search: coarse coordinate steps first, then
  *     progressively finer ones, greedily accepting any move that lowers the score.
@@ -231,8 +233,9 @@ export function makeRelations(
  * predicted high bit disagrees with the observed bit. This is the count-based
  * variant the paper uses in the noisy setting (and it degrades gracefully).
  *
- * Key property (noiseless relations): score(trueSecret) === 0 exactly, and the
- * score grows with distance from the true key — the hill the optimizer descends.
+ * Key property (noiseless relations): score(trueSecret) === 0. With enough
+ * sampled constraints, wrong candidates score higher — the hill the optimizer
+ * descends. The Challenge separately checks exact equality with its hidden key.
  */
 export function score(candidate: number[], relations: Relation[]): number {
   let violations = 0;

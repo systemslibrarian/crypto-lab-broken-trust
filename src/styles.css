@@ -173,6 +173,45 @@ main {
 /* The centerpiece gets a brighter frame. */
 .centerpiece { border: 1px solid var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
 
+/* Shared Challenge entry and source-backed reading additions. */
+.challenge-callout {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg-elev));
+}
+.challenge-callout a {
+  display: block;
+  padding: .8rem 1rem;
+  color: var(--accent);
+  font-weight: 750;
+  text-decoration: none;
+}
+.challenge-callout a:hover { text-decoration: underline; }
+.challenge-callout a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.challenge-shell { scroll-margin-top: 5rem; }
+.challenge-loading { color: var(--text-muted); }
+.reading-section {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto 2.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow);
+}
+.reading-section h2 { margin-top: 0; }
+.reading-list { margin: 1rem 0 0; padding-left: 1.4rem; }
+.reading-list li + li { margin-top: 1.1rem; }
+.reading-refs { display: block; color: var(--accent); font-weight: 750; }
+.reading-why { margin: .35rem 0 0; color: var(--text-muted); }
+.reading-section a { color: var(--accent); overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .challenge-callout,
+  .reading-section { width: calc(100% - 1rem); }
+}
+
 /* ---- Badges ---- */
 .badge {
   display: inline-block;

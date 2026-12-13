@@ -148,7 +148,7 @@
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">ML-DSA's rejection sampling is supposed to make signatures leak nothing about the key. A single leaked randomness bit per signature voids that guarantee: noiseless recovery needs 37–68× fewer leaks than prior work; separate preliminary trials on ML-DSA-44/-87 survive 45% noise using 2–6.5 million relations.</p>
+        <p class="cl-hero-why-text">ML-DSA's rejection sampling is supposed to make signatures leak nothing about the key. A single leaked randomness bit per signature voids that guarantee: noiseless recovery needs 37–68× fewer informative relations than prior work; separate preliminary trials on ML-DSA-44/-87 survive 45% noise using 2–6.5 million relations.</p>
       </aside>
       <button
         id="theme-toggle"
@@ -160,6 +160,10 @@
         🌙
       </button>
     </header>
+
+    <aside class="challenge-callout">
+      <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+    </aside>
 
     <!-- Persistent headline: the paper's measured result, kept visible while scrolling. -->
     <div class="sticky-headline" id="sticky-headline" aria-hidden="true">
@@ -177,11 +181,11 @@
           ML-DSA (Dilithium) hides its key behind <strong>rejection sampling</strong>: released
           signatures are statistically independent of the secret. Leak <strong>one bit</strong> of
           the per-signature masking randomness and that defense collapses — each leaked bit becomes
-          an <em>informative relation</em>, and the true subkey becomes the unique
+          an <em>informative relation</em>, and the true subkey becomes a zero-score
           <strong>bottom of a hill you can roll down</strong>, no lattice reduction required.
         </p>
         <p>
-          The paper's noiseless experiments recover with <strong>5,000–35,000 leaks</strong>
+          The paper's noiseless experiments recover with <strong>5,000–35,000 informative relations</strong>
           (<strong>37–68× fewer</strong> than prior work). Separate preliminary experiments on
           ML-DSA-44 and -87 still succeed at <strong>45% bit-flip noise</strong>, but use
           <strong>2–6.5 million relations</strong>; ML-DSA-65 was not evaluated there.
@@ -190,14 +194,15 @@
           <span class="badge badge-toy">toy · illustrative</span>
         </p>
         <p class="northstar">
-          One leaked masking bit per signature turns ML-DSA's hidden subkey into the
-          <strong>unique minimum of a score the attacker can evaluate without the key</strong>.
+          One leaked masking bit per signature turns ML-DSA's hidden subkey into a
+          <strong>scoring minimum the attacker can evaluate without the key</strong>; the attack
+          then verifies the recovered candidate under its stated model.
         </p>
         <p class="tldr-tour">
           <button type="button" class="tour-launch" id="tour-start">▶ Take the 90-second guided tour</button>
         </p>
         <ul class="tldr-points">
-          <li><strong>The mechanism:</strong> a score you can evaluate <em>without the key</em> is zero exactly at the key — so local search finds it.</li>
+          <li><strong>The mechanism:</strong> the true key has zero score under the public relations, and local search seeks it without reading the secret.</li>
           <li><strong>What's live below:</strong> a tiny self-contained engine recovering a key <em>it generated itself</em> — to make the dynamics visible.</li>
           <li><strong>What this is not:</strong> not an attack on real ML-DSA, no real key, no side-channel capture. An educational reconstruction.</li>
         </ul>
@@ -218,8 +223,8 @@
             <span class="stat-value" id="ro-seed">—</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Relations (leaks)
-              <span class="help-wrap"><button type="button" class="help-dot" aria-expanded="false" aria-label="What is a relation?"></button><span class="help-pop" role="note" hidden>Each <strong>relation</strong> is one informative constraint from a <strong>single leaked bit</strong> of the per-signature masking randomness, paired with public signature data. More leaks ⇒ the true key stands out more sharply.</span></span>
+            <span class="stat-label">Informative relations
+              <span class="help-wrap"><button type="button" class="help-dot" aria-expanded="false" aria-label="What is a relation?"></button><span class="help-pop" role="note" hidden>Each <strong>relation</strong> is one informative constraint from a <strong>single leaked bit</strong> of the per-signature masking randomness, paired with public signature data. More informative relations ⇒ the true key stands out more sharply.</span></span>
             </span>
             <span class="stat-value" id="ro-rels">—</span>
           </div>
@@ -237,7 +242,7 @@
           </div>
           <div class="stat">
             <span class="stat-label">Best score (violations)
-              <span class="help-wrap"><button type="button" class="help-dot" aria-expanded="false" aria-label="What is the score?"></button><span class="help-pop" role="note" hidden>The verification <strong>score</strong> = how many leaked relations the current candidate <strong>violates</strong>. Noiseless it is <strong>0 exactly at the true key</strong> — the unique global minimum that local search rolls down to. No lattice reduction needed.</span></span>
+              <span class="help-wrap"><button type="button" class="help-dot" aria-expanded="false" aria-label="What is the score?"></button><span class="help-pop" role="note" hidden>The verification <strong>score</strong> = how many informative relations the current candidate <strong>violates</strong>. The true key has score <strong>0</strong> in the noiseless model. A finite zero means consistency with those relations; exact recovery is checked separately.</span></span>
             </span>
             <span class="stat-value big" id="ro-score">—</span>
           </div>
@@ -248,8 +253,9 @@
         </div>
         <p class="micro-summary">
           <strong>Score</strong> = how many leaked relations the current candidate <em>violates</em>.
-          Noiseless, it reaches <strong>0 exactly at the true toy key</strong>. This is the toy's own
-          run — its relation counts and noise limits are <em>its own</em>, not the paper's.
+          Noiseless, the true toy key has score <strong>0</strong>; this lab separately checks whether
+          the recovered candidate equals it. This is the toy's own run — its relation counts and noise
+          limits are <em>its own</em>, not the paper's.
         </p>
       </section>
 
@@ -268,7 +274,7 @@
 
         <div class="controls">
           <label class="slider-row">
-            <span>Relations (leaks collected): <output id="rels-out">4000</output></span>
+            <span>Informative relations collected: <output id="rels-out">4000</output></span>
             <input type="range" id="rels-slider" min="200" max="8000" step="200" value="4000" />
           </label>
           <label class="slider-row">
@@ -335,7 +341,7 @@
         <h2>Inside one relation <span class="badge badge-toy">toy · illustrative</span></h2>
         <p class="muted">
           An “informative relation” is just <strong>one yes/no constraint</strong>. Here is a single one,
-          evaluated against the candidate at the current step — thousands like it carve the key out.
+          evaluated against the candidate at the current step — thousands like it constrain the key.
         </p>
         <div class="micro-controls">
           <button type="button" class="step-btn" id="micro-next">Another relation →</button>
@@ -432,15 +438,16 @@
             <em>does</em> depend on <code>s₁</code>: an <strong>informative relation</strong>.
           </li>
           <li>
-            <strong>Many relations carve out the key.</strong> Each relation is one yes/no fact about a
+            <strong>Many relations constrain the key.</strong> Each relation is one yes/no fact about a
             secret-dependent value — in the toy below, “is <code>⟨a, s⟩ ≥ τ</code>?” for a public
-            <code>a</code> and threshold <code>τ</code>. Stack thousands and only one short vector fits
-            them all.
+            <code>a</code> and threshold <code>τ</code>. Stack thousands and the true short vector fits
+            them all; the source analysis states when it is isolated with high probability.
           </li>
           <li>
-            <strong>The score is zero exactly at the key.</strong> Count the relations a candidate
-            <em>violates</em>. The true subkey violates none (noiseless) — it is the unique global
-            minimum — and nearby candidates violate only a few. That makes the score a smooth hill.
+            <strong>The true key has score zero.</strong> Count the relations a candidate
+            <em>violates</em>. The true subkey violates none in the noiseless model. A finite zero
+            shows consistency with the collected relations; the recovery verdict separately checks
+            the generated answer. Nearby candidates violate only a few, making a smooth hill.
           </li>
           <li>
             <strong>Multi-tier hill-climbing rolls down it.</strong> From a guess, take coordinate steps
@@ -492,7 +499,7 @@
         <h2>Toy vs. paper — the honesty bridge</h2>
         <p class="bridge">
           <strong>The claim this demo makes, precisely:</strong> the toy reproduces the descent's
-          <em>qualitative</em> behaviour — monotone, multi-tier convergence to a unique zero, and graceful
+          <em>qualitative</em> behaviour — monotone, multi-tier convergence to a zero-score candidate with a separate exact check, and graceful
           degradation under noise — while the paper establishes the <em>quantitative</em> scale on real
           ML-DSA. The toy's small numbers are never the paper's.
         </p>
@@ -539,7 +546,7 @@
                 <tr><td>One relation (the leak)</td><td>one-sided threshold <code>⟨a,s⟩ ≥ τ</code></td><td>two-sided interval <code>|⟨c,x⟩ − z̃| ≤ β</code>, <code>β = τ·η</code></td></tr>
                 <tr><td>Public vector</td><td>ternary <code>a ∈ {−1,0,1}⁸</code></td><td>challenge <code>c ∈ {−1,0,1}²⁵⁶</code> with τ nonzero</td></tr>
                 <tr><td>Score</td><td>count of violated relations</td><td>count-based (noisy) / excess-based (exact)</td></tr>
-                <tr><td>True key is…</td><td>the unique zero of the score</td><td>the unique zero (Theorem 3.1, prob → 1)</td></tr>
+                <tr><td>True key is…</td><td>a zero-score candidate, then exact-checked by this lab</td><td>unique under the theorem's stated high-probability setting</td></tr>
                 <tr><td>Optimizer</td><td>multi-tier coordinate hill-climb</td><td>multi-tier + blocks, lateral moves, restarts, diversification</td></tr>
                 <tr><td>Success metric</td><td>success rate over random keys (Run-N-trials)</td><td>10/10 keys, fixed seed 42</td></tr>
                 <tr><td>Relations to recover</td><td>≈ 1,500 <span class="muted">(toy's own)</span></td><td>5,000–35,000 (Table 2)</td></tr>
@@ -630,8 +637,9 @@
             Organizations running certificate authorities, code-signing, or automated authentication routinely
             produce <strong>thousands of signatures per day</strong> with one long-lived key. An attacker with a
             side channel that leaks <strong>a single bit of the signing randomness per signature</strong> could
-            accumulate enough leaky signatures within <strong>hours to days</strong>. Each recovered subkey
-            becomes a <em>perfect hint</em> that feeds lattice reduction to recover the full signing key.
+            accumulate enough leaky signatures within <strong>hours to days</strong>. A recovered subkey
+            supplies a strong hint and reduces the remaining lattice problem; it does not by itself
+            reveal every component of the full ML-DSA signing key.
           </p>
           <p class="muted" id="most-exposed-note">
             A counter-intuitive note from the paper: for <em>subkey</em> recovery, <strong>ML-DSA-87</strong>
@@ -646,7 +654,7 @@
           <summary>Defenses — defense-in-depth</summary>
           <ul>
             <li><strong>Treat individual randomness bits as security-critical.</strong> The whole attack rests on leaking even one bit per signature; protecting the masking randomness is the primary lever.</li>
-            <li><strong>Higher-order masking — necessary but not sufficient.</strong> It raises extraction cost, but the paper notes masking alone doesn't eliminate leakage: Qiao et al. demonstrated a template attack recovering randomness bits from a <em>masked</em> Dilithium, and imperfect higher-order extraction maps directly onto this paper's noisy-leakage model.</li>
+            <li><strong>Use high-order masked randomness generation and rejection sampling within their model.</strong> Coron et al. give a construction with a stated t-probing guarantee. Its protection still depends on correct composition, implementation, randomness, and conformance; it is not a universal proof against every physical leakage channel.</li>
             <li><strong>Hardware-level shielding</strong> to reduce EM/power emanation at the source.</li>
             <li><strong>Bound signatures per key / rotate keys.</strong> Fewer signatures under one key ⇒ fewer accumulable informative relations.</li>
             <li><strong>Combine the above.</strong> No single measure suffices; the paper's takeaway is explicitly defense-in-depth.</li>
@@ -657,7 +665,9 @@
           <p>
             The hardness of Module-LWE and the FIPS 204 security argument are intact. This is a
             <strong>leakage + local-optimization</strong> result about what becomes possible <em>once</em> bits
-            leak — not a mathematical break, and not a fault-injection attack. No leakage, no attack.
+            leak — not a mathematical break. This page does not inject faults, but the source model
+            allows passive side channels or deterministic stuck-at faults as possible origins of the
+            needed leakage. No informative leakage, no attack.
           </p>
         </details>
         <p class="muted src-note">Source: ePrint 2026/472, §7 (Conclusion &amp; Discussion).</p>
@@ -685,10 +695,19 @@
         <details>
           <summary>Does this need fault injection / glitching?</summary>
           <p>
-            <strong>No.</strong> It is a <strong>leakage + local-optimization</strong> attack, not a fault
-            attack. Nothing is glitched; the attacker passively learns leaked masking bits and then
-            <em>optimizes</em> a score. (Despite the “broken trust” framing, this is not a fault-injection
-            result.)
+            <strong>Not in this live experiment.</strong> The page supplies already-derived informative
+            relations and injects no fault. The source model permits passive side channels or a
+            deterministic stuck-at fault as possible origins of the masking-bit leakage; after that,
+            the attacker <em>optimizes</em> a score.
+          </p>
+        </details>
+        <details>
+          <summary>What does the later noisy-leakage update add?</summary>
+          <p>
+            Paskarbeit et al. derive a method-of-moments error-rate estimator and posterior scoring
+            for noisy randomness leakage under their mixture model. Their measured accuracy depends
+            on the leakage regime and sample count. That update informs the boundary here; it does not
+            replace this lab's deliberately noiseless Challenge oracle.
           </p>
         </details>
         <details>
@@ -783,7 +802,13 @@
           </li>
         </ul>
       </section>
+
+      <section class="card challenge-shell" id="challenge" aria-label="Challenge">
+        <p class="challenge-loading">Open this section to load the Python Challenge.</p>
+      </section>
     </main>
+
+    <section class="reading-section" id="lecture-reading" aria-labelledby="lecture-reading-title"></section>
 
     <!-- First-visit nudge -->
     <div class="tour-nudge" id="tour-nudge" hidden>

@@ -37,6 +37,7 @@ import {
   ML_DSA_SETS,
   LEAKAGE_INDICES,
 } from './paperData';
+import { readingSectionMarkup } from './reading';
 
 // ---------------------------------------------------------------------------
 // Theme toggle (Part A) — self-contained, writes localStorage['theme'].
@@ -150,6 +151,18 @@ function readUrlState(): void {
 }
 
 function writeUrlState(): void {
+  if (
+    location.hash === '#challenge'
+    || location.hash === '#student-adversary'
+    || location.hash === '#attack-challenge'
+    || location.hash.startsWith('#share=')
+  ) {
+    const hash = location.hash === '#student-adversary' || location.hash === '#attack-challenge'
+      ? '#challenge'
+      : location.hash;
+    history.replaceState(null, '', `${location.pathname}${hash}`);
+    return;
+  }
   const p = new URLSearchParams();
   p.set('seed', String(seed));
   p.set('rels', String(relCount));
@@ -1135,8 +1148,8 @@ function renderContrast(): void {
   const pct = Math.round(noiseP * 100);
   el('contrast-leak-note').textContent = keyIsStrictMin
     ? noiseP > 0
-      ? `The true key scores lowest (${fmt(trueScore)} — nonzero because of ${pct}% noise) and every wrong guess scores higher (best wrong guess ${fmt(bestWrong)}). The minimum still marks the key.`
-      : `The true key scores 0 and every wrong guess scores higher (best wrong guess ${fmt(bestWrong)}). Leaks made the key the unique minimum.`
+      ? `The true key scores lowest among the displayed candidates (${fmt(trueScore)} — nonzero because of ${pct}% noise); the best displayed wrong guess scores ${fmt(bestWrong)}. The sampled minimum still marks the key.`
+      : `The true key scores 0 and every displayed wrong guess scores higher (best displayed wrong guess ${fmt(bestWrong)}). These relations isolate the key within this displayed comparison.`
     : `The true key scores ${fmt(trueScore)} and the best wrong guess scores ${fmt(bestWrong)} — no higher than the key` +
       `${noiseP > 0 ? `, because at ${pct}% noise the flipped bits swamp the signal` : ''}. ` +
       `The minimum no longer marks the key.`;
@@ -1473,9 +1486,9 @@ const QUIZZES: Quiz[] = [
     options: [
       { t: 'Side-channel leakage of the masking randomness — not a flaw in the math', correct: true },
       { t: 'A weakness in the underlying lattice problem', correct: false },
-      { t: 'Fault injection / glitching the chip', correct: false },
+      { t: 'Public signatures alone, with no informative leakage', correct: false },
     ],
-    why: 'With no leakage there is no attack. The standard\'s math is intact; this is an implementation/leakage result, and it is not a fault attack.',
+    why: 'With no informative leakage there is no attack. This page injects no fault, while the paper permits passive side channels or deterministic stuck-at faults as possible leakage origins.',
   },
   {
     q: 'Why does noise not immediately kill the attack?',
@@ -1679,7 +1692,7 @@ const TOUR: TourStep[] = [
   {
     sel: '#landscape',
     title: '3 · The key is the bottom of a hill',
-    body: 'Stack thousands of relations and the true key becomes the unique minimum of a score you can evaluate WITHOUT the key. Dark = low score (the valley). Click any cell to start a climb there.',
+    body: 'Stack thousands of relations and the true key becomes a deep minimum of a score you can evaluate WITHOUT the key. A finite zero means consistency; this lab also checks exact recovery. Dark = low score (the valley). Click any cell to start a climb there.',
   },
   {
     sel: '#descent',
@@ -1926,10 +1939,57 @@ function stopPlaying(): void {
 }
 
 // ---------------------------------------------------------------------------
+// Shared Challenge and Further reading additions
+// ---------------------------------------------------------------------------
+function setupLearningAdditions(): void {
+  const challenge = el<HTMLElement>('challenge');
+  const callout = document.querySelector<HTMLAnchorElement>('.challenge-callout a');
+  const reading = el<HTMLElement>('lecture-reading');
+  reading.innerHTML = readingSectionMarkup();
+
+  let mounting: Promise<void> | undefined;
+  const mountChallenge = (): Promise<void> => {
+    if (mounting) return mounting;
+    mounting = import('./student-challenge').then(({ mountBrokenTrustChallenge }) => {
+      challenge.replaceChildren();
+      mountBrokenTrustChallenge(challenge);
+    });
+    return mounting;
+  };
+
+  const route = (): void => {
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', '#challenge');
+    }
+    if (location.hash === '#challenge' || location.hash.startsWith('#share=')) {
+      void mountChallenge().then(() => {
+        if (location.hash === '#challenge') {
+          history.replaceState(null, '', `${location.pathname}#challenge`);
+          challenge.scrollIntoView({ block: 'start' });
+        }
+      });
+    }
+  };
+
+  window.addEventListener('hashchange', route);
+  callout?.addEventListener('click', () => void mountChallenge());
+  route();
+
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      observer.disconnect();
+      void mountChallenge();
+    }
+  }, { rootMargin: '300px 0px' });
+  observer.observe(challenge);
+}
+
+// ---------------------------------------------------------------------------
 // Wire up
 // ---------------------------------------------------------------------------
 function init(): void {
   setupThemeToggle();
+  setupLearningAdditions();
   readUrlState();
   recompute('end');
   computeNoiseCurve();
@@ -2015,6 +2075,7 @@ function init(): void {
   });
 
   maybeOfferTour();
+  document.documentElement.dataset.appReady = 'true';
 }
 
 if (document.readyState === 'loading') {

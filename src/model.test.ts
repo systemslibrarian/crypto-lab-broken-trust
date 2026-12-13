@@ -4,7 +4,7 @@
  *
  * The demo's credibility rests on two things being true at once:
  *   (1) the TOY engine genuinely reproduces the paper's *dynamics* — the score is
- *       zero exactly at the true key, hill-climbing descends it monotonically, the
+ *       true key has score zero, hill-climbing descends monotonically, the
  *       run is deterministic, and it degrades gracefully under noise; and
  *   (2) the PAPER figures shown in the overlay are transcribed within the published
  *       bands (5,000–35,000 relations; 37–68× reduction; ≤45% noise), so a mistyped
@@ -117,7 +117,7 @@ describe('relations and the scoring function', () => {
     }
   });
 
-  it('score(trueKey, relations) === 0 for NOISELESS relations (the unique zero)', () => {
+  it('score(trueKey, relations) === 0 for NOISELESS relations', () => {
     for (let seed = 1; seed <= 12; seed++) {
       const inst = makeToyInstance(seed);
       const rels = makeRelations(inst, 1000, 0, seed * 13);

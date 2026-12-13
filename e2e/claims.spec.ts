@@ -201,9 +201,11 @@ function assertContrastConsistent(s: Snapshot): void {
   const bestWrong = Math.min(...wrong);
   if (trueScore < bestWrong) {
     expect(s.contrastLeakNote, 'key IS the strict minimum — note must say so').toMatch(
-      /every wrong guess scores higher/,
+      /every displayed wrong guess scores higher|lowest among the displayed candidates/,
     );
-    expect(s.contrastLeakNote).toContain(`best wrong guess ${bestWrong.toLocaleString('en-US')}`);
+    expect(s.contrastLeakNote).toMatch(
+      new RegExp(`best displayed wrong guess(?: scores)? ${bestWrong.toLocaleString('en-US')}`),
+    );
     expect(s.contrastLeakNote).not.toContain('no longer marks the key');
   } else {
     // Past the toy's noise ceiling the key stops winning — the page must admit it.
