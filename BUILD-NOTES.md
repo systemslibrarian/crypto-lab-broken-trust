@@ -126,7 +126,7 @@ paper's scale. They are deliberately small and the toy's ceiling is its own.
 |---|---|---|
 | Toy dimension / coeffs | n = 8, coeffs ∈ [−2, 2], search box [−3, 3], q = 257 (flavor) | constants in `model.ts` |
 | Refinement tiers | 3 (coarse → fine) | `DEFAULT_TIERS` |
-| `score(trueKey, …)` noiseless | **0 exactly** — the unique global minimum | pinned test |
+| `score(trueKey, …)` noiseless | **0 exactly** for the generating key. Other candidates may also fit a finite set of relations. | pinned test |
 | Relations to converge, **noiseless** | **≈ 1,500** (5-trial reliable; every default seed converges by 4,000) | `relationsToConverge`, empirical sweep |
 | Default descent | seed 1, 4,000 relations, p = 0 → converges in ~16 accepted steps | empirical |
 | Noise behaviour @ ~6,000 relations | reliable at p ≈ 0.1–0.2; ~0.63 success at p = 0.3; stalls (≈0) by p ≥ 0.4 | empirical sweep (6 trials/point) |
@@ -175,9 +175,8 @@ identical instance, relations, and descent trajectory.
 Added on top of the base demo, all reusing the pure `model.ts` (no new model
 code, tests still 27 green):
 
-- **North-star sentence** surfaced in the TL;DR: *"One leaked masking bit per
-  signature turns ML-DSA's hidden subkey into the unique minimum of a score the
-  attacker can evaluate without the key."*
+- **Noiseless score interpretation**. The generating key fits every collected
+  relation. The verdict uses the toy's known key to check exact recovery.
 - **Score-landscape heatmap** — sweeps any two secret coordinates (others fixed at
   the true key), colours each by violation score, and marks the true key (the
   minimum), the start guess, and the live candidate. Visually proves "the key is at
@@ -185,9 +184,9 @@ code, tests still 27 green):
 - **Relation microscope** — shows one relation as a concrete object (public `a`,
   `τ`, ⟨a,candidate⟩, ⟨a,true⟩, predicted vs observed bit, satisfied/violated).
   "Another relation →" jumps to the next one the current candidate violates.
-- **No-leakage vs leakage contrast** — same key + candidates scored with 0 relations
-  (all flat at 0 → key invisible) vs the current relations (true key is the unique
-  minimum).
+- **No-leakage vs leakage contrast** — the same candidates all score zero with
+  no relations. With collected relations, zero identifies candidates consistent
+  with those observations.
 - **Named, deep-linkable teaching presets** — Clean descent / Too few leaks / Noisy
   but recoverable / Past toy ceiling (outcomes verified under the live seeding).
 - **Paper-scale replay tabs** — ML-DSA-44/65/87, each replaying the paper's measured

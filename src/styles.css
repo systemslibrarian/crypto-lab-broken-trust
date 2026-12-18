@@ -69,21 +69,6 @@ code {
 
 a { color: var(--accent); }
 
-/* Skip link — keyboard/screen-reader bypass of the header (WCAG 2.4.1). Off-screen
-   until focused, then pinned to the top-left. */
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 100;
-  background-color: var(--accent);
-  color: var(--bg);
-  padding: 0.6rem 1rem;
-  border-radius: 0 0 8px 0;
-  font-weight: 700;
-  text-decoration: none;
-}
-.skip-link:focus { left: 0; }
 #main-content:focus { outline: none; }
 
 /* Consistent, visible keyboard focus for every interactive element (WCAG 2.4.7). */

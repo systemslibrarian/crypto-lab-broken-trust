@@ -95,7 +95,7 @@
     .cl-btn,.cl-icon{min-width:44px}
   }
 </style>
-<a class="cl-skip-link" href="#app">Skip to content</a>
+<a class="cl-skip-link" href="#main-content">Skip to main content</a>
 <header class="cl-topbar" role="banner" aria-label="Crypto Lab">
   <a class="cl-brand" href="https://crypto-lab.systemslibrarian.dev/">
     <span class="cl-badge">CL</span>
@@ -138,7 +138,6 @@
     else dedupeBanner();
   })();
 </script>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="cl-hero">
       <div class="cl-hero-main">
         <h1 class="cl-hero-title">Broken Trust</h1>
@@ -230,7 +229,7 @@
           </div>
           <div class="stat">
             <span class="stat-label">Noise p (bit-flip)
-              <span class="help-wrap"><button type="button" class="help-dot" aria-expanded="false" aria-label="What is noise p?"></button><span class="help-pop" role="note" hidden>The leaked bit is <strong>flipped with probability p</strong> (a corrupted side-channel reading). The score then never hits exactly 0 even at the true key — but many relations still point downhill on average, so recovery can survive surprising amounts of noise.</span></span>
+              <span class="help-wrap"><button type="button" class="help-dot" aria-expanded="false" aria-label="What is noise p?"></button><span class="help-pop" role="note" hidden>Each observed bit is <strong>flipped with probability p</strong>. The true toy key disagrees with each observation that actually flipped. A run with no flips still gives it a score of zero.</span></span>
             </span>
             <span class="stat-value" id="ro-noise">—</span>
           </div>
@@ -456,8 +455,8 @@
           </li>
         </ol>
         <p class="surprise">
-          <strong>Why it survives noise:</strong> when leaked bits are flipped at random, the true key no
-          longer scores exactly zero — but millions of relations still <em>jointly</em> point downhill on
+          <strong>Why it survives noise:</strong> each actual flip adds one disagreement at the true key,
+          but millions of relations can still <em>jointly</em> point downhill on
           average, so the count-based score keeps its minimum near the truth. That is why the paper still
           recovers subkeys at <strong>45%</strong> noise in preliminary ML-DSA-44/-87 trials using
           2–6.5 million relations. <span class="badge badge-paper">paper-measured</span>
