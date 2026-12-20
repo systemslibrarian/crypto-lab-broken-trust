@@ -177,6 +177,11 @@
       <section class="card tldr" id="tldr">
         <h2>TL;DR</h2>
         <p>
+          Quantum computers already exist. ML-DSA runs on ordinary computers and aims to protect
+          signatures even if a future machine can forge conventional RSA signatures.
+          Implementations must also protect the signing key from leaks.
+        </p>
+        <p>
           ML-DSA (Dilithium) hides its key behind <strong>rejection sampling</strong>: released
           signatures are statistically independent of the secret. Leak <strong>one bit</strong> of
           the per-signature masking randomness and that defense collapses — each leaked bit becomes
