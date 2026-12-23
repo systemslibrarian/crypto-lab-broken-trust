@@ -194,7 +194,7 @@ npm run preview # preview the production build
 npm run test:a11y # production browser, claims and accessibility suite
 ```
 
-`npm test` runs 55 Vitest checks and the 15 dependency-free Python-kit checks;
+`npm test` runs 55 Vitest checks and the 18 dependency-free Python-kit checks;
 `npm run test:a11y` runs 44 production-browser checks. Requires Node 20+ and
 Python 3.10+.
 

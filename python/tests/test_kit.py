@@ -76,6 +76,32 @@ class Game(unittest.TestCase):
                  for o in range(0, 10 * len(FIXTURE["relations"]), 10)]
         self.assertEqual(first, FIXTURE["relations"])
 
+    def test_public_model_and_budget_are_explicit(self):
+        game = create_game(instance_seed=FIXTURE["instance_seed"], relation_seed=FIXTURE["relation_seed"], relation_count=24)
+        model = game.info(None)
+        self.assertEqual(model["relation_count"], 24)
+        self.assertEqual(model["record_width"], 10)
+        self.assertEqual(model["chunk_count"], 1)
+        chunks = game.relations(None)
+        self.assertEqual(len(chunks), 1)
+        self.assertEqual(len(chunks[0]), 240)
+        with self.assertRaisesRegex(GameError, "Over budget"):
+            game.relations(None)
+
+    def test_wrong_vector_loses_and_random_baseline_is_exact(self):
+        game = fixture_game()
+        game.relations(None)
+        self.assertFalse(game.finish(bytes([0, 2, 1, 255, 255, 1, 1, 255])).won)
+        self.assertEqual(1 / 390_624, 1 / (5 ** 8 - 1))
+
+    def test_return_schema_and_sticky_errors_fail_closed(self):
+        for raw in (152, bytearray(8), b"", bytes([3, 0, 0, 0, 0, 0, 0, 0]), bytes(8)):
+            game = fixture_game()
+            with self.assertRaises(GameError):
+                game.finish(raw)
+            with self.assertRaises(GameError):
+                game.info(None)
+
     def test_every_game_is_fresh_and_drawn_by_the_secrets_module(self):
         with mock.patch.object(lab.secrets, "randbits", side_effect=[11, 22, 33, 44]) as draw:
             one, two = create_game(), create_game()
@@ -145,7 +171,7 @@ class Runner(unittest.TestCase):
     def test_solution_control_and_starter(self):
         self.assertTrue(play(SOLUTION, fixture_game()).won)
         with run_game.Runner(SOLUTION) as runner:
-            self.assertTrue(all(runner.play(create_game(instance_seed=1000 + i, relation_seed=9000 + i)).won for i in range(5)))
+            self.assertTrue(all(runner.play(create_game(instance_seed=1000 + i, relation_seed=9000 + i)).won for i in range(20)))
         self.assertNotEqual(CONTROL, SOLUTION)
         with run_game.Runner(CONTROL) as runner:
             self.assertFalse(any(runner.play(create_game(instance_seed=1000 + i, relation_seed=9000 + i)).won for i in range(3)))
