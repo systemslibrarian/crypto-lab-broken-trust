@@ -11,6 +11,14 @@
     "note": "Live multi-tier descent: The candidate verifier and multi-tier local optimizer are the two mechanisms reconstructed by the toy descent. Paper-scale results: Tables 1–4 supply the parameter-set relation counts, reduction factors and preliminary noisy experiments displayed here. Challenge: The paper checks a candidate subkey using only the leaked relations, and finds the subkey with a multi-tier hill-climbing search that lowers a score. Your program does the same on a dimension-eight toy."
   },
   {
+    "label": "Mechanism explainer",
+    "citation": "Vadim Lyubashevsky, “Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures,” Advances in Cryptology – ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 598–616.",
+    "doi": "10.1007/978-3-642-10366-7_35",
+    "catalogId": "CL15989",
+    "checkedUtc": "2026-12-23",
+    "note": "Mechanism explainer: The Fiat-Shamir with aborts design for lattice signatures, in which the signer aborts and retries instead of releasing a response that could reveal the secret: the rejection sampling that the explainer's first step names as ML-DSA's defense."
+  },
+  {
     "label": "Mechanism explainer, Challenge",
     "citation": "Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures,” Lecture Notes in Computer Science, 2025, pp. 284–316.",
     "doi": "10.1007/978-3-031-91820-9_10",
@@ -28,6 +36,14 @@
   },
   {
     "label": "Paper-scale results",
+    "citation": "Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA,” Journal of Cryptology, 39(4), 2026, article 28.",
+    "doi": "10.1007/s00145-026-09584-7",
+    "catalogId": "CL35548",
+    "checkedUtc": "2026-12-23",
+    "note": "Paper-scale results: In the same authors' later journal paper, the filter-and-shift attack also handles noisy leakage and still recovers the secret with 43% noise on the leaked bit, at 170 times the noise-free signature count; the source paper's 45% result shown here goes past that figure."
+  },
+  {
+    "label": "Paper-scale results",
     "citation": "Niklas Paskarbeit, Carsten Schubert, Marian Margraf and Jean-Pierre Seifert, “Statistical Inference from Noisy Randomness Leakage for ML-DSA Attacks,” IACR Cryptology ePrint Archive, Report 2026/1712, 2026.",
     "doi": null,
     "catalogId": "CL2265",
@@ -36,6 +52,14 @@
     "linkLabel": "Official source (no DOI)",
     "noDoiReason": "Published as an IACR Cryptology ePrint Archive report, which has no DOI.",
     "note": "Paper-scale results: The later posterior method estimates leakage error rates and weighs noisy observations under its stated statistical model."
+  },
+  {
+    "label": "Implications and countermeasures",
+    "citation": "Zehua Qiao, Yuejun Liu, Yongbin Zhou, Jingdian Ming, Chengbin Jin and Huizhong Li, “Practical Public Template Attacks on CRYSTALS-Dilithium With Randomness Leakages,” IEEE Transactions on Information Forensics and Security, 18, 2023, pp. 1–14.",
+    "doi": "10.1109/tifs.2022.3215913",
+    "catalogId": "CL25406",
+    "checkedUtc": "2026-12-23",
+    "note": "Implications and countermeasures: Puts the Liu et al. one-bit randomness leakage into practice with non-profiled power analysis on an Arm Cortex-M4, recovering the randomness bit from one power trace and then the private key of both unprotected and masked Dilithium."
   },
   {
     "label": "Implications and countermeasures",

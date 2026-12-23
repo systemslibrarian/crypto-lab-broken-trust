@@ -1,7 +1,21 @@
 {
   "checkedUtc": "2026-12-13",
-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. Records whose metadataSource is an OpenAlex address were added on 23 December 2026 from that OpenAlex lookup (title, year and first author). OpenAlex dates the IEEE TIFS paper by Qiao et al. 2022, when it appeared online; its year here is that of volume 18, 2023, as in the Master Catalog.",
   "records": [
+    {
+      "doi": "10.1007/978-3-642-10366-7_35",
+      "title": "Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures",
+      "authors": [
+        "Vadim Lyubashevsky"
+      ],
+      "year": 2009,
+      "venue": "Advances in Cryptology – ASIACRYPT 2009, Lecture Notes in Computer Science",
+      "pages": "598-616",
+      "catalogId": "CL15989",
+      "citation": "Vadim Lyubashevsky, “Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures,” Advances in Cryptology – ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 598–616.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-10366-7_35",
+      "checkedUtc": "2026-12-23"
+    },
     {
       "doi": "10.1007/978-3-031-91820-9_10",
       "title": "One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures",
@@ -38,6 +52,43 @@
       "citation": "Yuejun Liu, Yongbin Zhou, Shuo Sun, Tianyu Wang, Rui Zhang and Jingdian Ming, “On the Security of Lattice-Based Fiat-Shamir Signatures in the Presence of Randomness Leakage,” IEEE Transactions on Information Forensics and Security, 16, 2021, pp. 1868–1879.",
       "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
       "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1007/s00145-026-09584-7",
+      "title": "One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA",
+      "authors": [
+        "Simon Damm",
+        "Nicolai Kraus",
+        "Alexander May",
+        "Julian Nowakowski",
+        "Jonas Thietke"
+      ],
+      "year": 2026,
+      "venue": "Journal of Cryptology, 39(4)",
+      "article": "28",
+      "catalogId": "CL35548",
+      "citation": "Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA,” Journal of Cryptology, 39(4), 2026, article 28.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-026-09584-7",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/tifs.2022.3215913",
+      "title": "Practical Public Template Attacks on CRYSTALS-Dilithium With Randomness Leakages",
+      "authors": [
+        "Zehua Qiao",
+        "Yuejun Liu",
+        "Yongbin Zhou",
+        "Jingdian Ming",
+        "Chengbin Jin",
+        "Huizhong Li"
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Information Forensics and Security, 18",
+      "pages": "1-14",
+      "catalogId": "CL25406",
+      "citation": "Zehua Qiao, Yuejun Liu, Yongbin Zhou, Jingdian Ming, Chengbin Jin and Huizhong Li, “Practical Public Template Attacks on CRYSTALS-Dilithium With Randomness Leakages,” IEEE Transactions on Information Forensics and Security, 18, 2023, pp. 1–14.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tifs.2022.3215913",
+      "checkedUtc": "2026-12-23"
     },
     {
       "doi": "10.46586/tches.v2024.i4.335-354",

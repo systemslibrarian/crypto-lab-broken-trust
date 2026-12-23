@@ -5,9 +5,12 @@ import { EXHIBIT_NOTES, READING_LIST } from './reading';
 
 const expected = [
   null,
+  '10.1007/978-3-642-10366-7_35',
   '10.1007/978-3-031-91820-9_10',
   '10.1109/tifs.2020.3045904',
+  '10.1007/s00145-026-09584-7',
   null,
+  '10.1109/tifs.2022.3215913',
   '10.46586/tches.v2024.i4.335-354',
 ];
 
@@ -23,7 +26,7 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
 const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
 describe('Further reading data', () => {
-  it('pins the three verified DOIs and two official no-DOI sources in order', () => {
+  it('pins the six verified DOIs and two official no-DOI sources in order', () => {
     expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
     const markup = page.slice(
       page.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
