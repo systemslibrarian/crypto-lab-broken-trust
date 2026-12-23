@@ -138,6 +138,29 @@
     else dedupeBanner();
   })();
 </script>
+    <!-- First-visit nudge -->
+    <div class="tour-nudge" id="tour-nudge" hidden>
+      <span>New here? A quick guided tour explains the whole idea in ~90 seconds.</span>
+      <span class="nudge-btns">
+        <button type="button" class="tour-btn primary" id="nudge-start">Start tour</button>
+        <button type="button" class="tour-btn" id="nudge-dismiss">Dismiss</button>
+      </span>
+    </div>
+
+    <!-- Guided tour card -->
+    <div class="tour-card" id="tour" hidden role="dialog" aria-label="Guided tour" aria-modal="false">
+      <div class="tour-head">
+        <span class="tour-counter" id="tour-step"></span>
+        <button type="button" class="tour-skip" id="tour-skip" aria-label="Skip the tour">Skip ✕</button>
+      </div>
+      <h3 class="tour-title" id="tour-title"></h3>
+      <p class="tour-body" id="tour-body"></p>
+      <div class="tour-nav">
+        <button type="button" class="tour-btn" id="tour-prev">← Prev</button>
+        <button type="button" class="tour-btn primary" id="tour-next">Next →</button>
+      </div>
+    </div>
+
     <header class="cl-hero">
       <div class="cl-hero-main">
         <h1 class="cl-hero-title">Broken Trust</h1>
@@ -164,15 +187,31 @@
       <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
     </aside>
 
-    <!-- Persistent headline: the paper's measured result, kept visible while scrolling. -->
-    <div class="sticky-headline" id="sticky-headline" aria-hidden="true">
-      <span class="sh-item"><span class="sh-label">Relations</span><span class="sh-num sh-paper" id="sh-relations">5k–35k</span></span>
-      <span class="sh-item"><span class="sh-label">vs prior</span><span class="sh-num sh-drop" id="sh-reduction">37–68× fewer</span></span>
-      <span class="sh-item"><span class="sh-label">Prelim. noisy trials</span><span class="sh-num sh-paper" id="sh-noise">45% · 2M–6.5M</span></span>
-      <span class="sh-badge"><span class="badge badge-paper">paper-measured</span></span>
-    </div>
+    <!-- The content column: the strip, the exhibits and the end of the page share its edges. -->
+    <div class="page-column">
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#readout-card"><span class="exhibit-strip-num" aria-hidden="true">01</span> Live readout and multi-tier descent</a></li>
+        <li><a class="exhibit-strip-item" href="#microscope"><span class="exhibit-strip-num" aria-hidden="true">02</span> Relation microscope</a></li>
+        <li><a class="exhibit-strip-item" href="#landscape"><span class="exhibit-strip-num" aria-hidden="true">03</span> Score landscape</a></li>
+        <li><a class="exhibit-strip-item" href="#trials"><span class="exhibit-strip-num" aria-hidden="true">04</span> Run-N trials</a></li>
+        <li><a class="exhibit-strip-item" href="#mechanism"><span class="exhibit-strip-num" aria-hidden="true">05</span> Mechanism and contrast</a></li>
+        <li><a class="exhibit-strip-item" href="#overlay"><span class="exhibit-strip-num" aria-hidden="true">06</span> Toy-to-paper overlay</a></li>
+        <li><a class="exhibit-strip-item" href="#paper-viz"><span class="exhibit-strip-num" aria-hidden="true">07</span> Paper-scale results and noise explorer</a></li>
+        <li><a class="exhibit-strip-item" href="#implications"><span class="exhibit-strip-num" aria-hidden="true">08</span> Implications and defenses</a></li>
+        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">09</span> Challenge</a></li>
+      </ol>
+    </nav>
 
     <main id="main-content" tabindex="-1">
+      <!-- Persistent headline: the paper's measured result, kept visible while scrolling. -->
+      <div class="sticky-headline" id="sticky-headline" aria-hidden="true">
+        <span class="sh-item"><span class="sh-label">Relations</span><span class="sh-num sh-paper" id="sh-relations">5k–35k</span></span>
+        <span class="sh-item"><span class="sh-label">vs prior</span><span class="sh-num sh-drop" id="sh-reduction">37–68× fewer</span></span>
+        <span class="sh-item"><span class="sh-label">Prelim. noisy trials</span><span class="sh-num sh-paper" id="sh-noise">45% · 2M–6.5M</span></span>
+        <span class="sh-badge"><span class="badge badge-paper">paper-measured</span></span>
+      </div>
+
       <!-- 1. TL;DR -->
       <section class="card tldr" id="tldr">
         <h2>TL;DR</h2>
@@ -813,35 +852,41 @@
       </section>
     </main>
 
-    <section class="reading-section" id="lecture-reading" aria-labelledby="lecture-reading-title"></section>
+    <!-- BEGIN GENERATED FURTHER READING -->
 
-    <!-- First-visit nudge -->
-    <div class="tour-nudge" id="tour-nudge" hidden>
-      <span>New here? A quick guided tour explains the whole idea in ~90 seconds.</span>
-      <span class="nudge-btns">
-        <button type="button" class="tour-btn primary" id="nudge-start">Start tour</button>
-        <button type="button" class="tour-btn" id="nudge-dismiss">Dismiss</button>
-      </span>
-    </div>
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Live multi-tier descent, Paper-scale results, Challenge.</strong> Carsten Schubert, Niklas Julius Müller, Jean-Pierre Seifert and Marian Margraf, “Descent into Broken Trust: Uncovering ML-DSA Subkeys with Scarce Leakage and Local Optimization,” IACR Cryptology ePrint Archive, Report 2026/472, 2026. <a href="https://eprint.iacr.org/2026/472" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Live multi-tier descent: The candidate verifier and multi-tier local optimizer are the two mechanisms reconstructed by the toy descent. Paper-scale results: Tables 1–4 supply the parameter-set relation counts, reduction factors and preliminary noisy experiments displayed here. Challenge: The paper checks a candidate subkey using only the leaked relations, and finds the subkey with a multi-tier hill-climbing search that lowers a score. Your program does the same on a dimension-eight toy.</li>
+      <li><strong>Mechanism explainer, Challenge.</strong> Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures,” Lecture Notes in Computer Science, 2025, pp. 284–316. <a href="https://doi.org/10.1007/978-3-031-91820-9_10" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-91820-9_10</a>. Mechanism explainer: The filter-and-shift construction and subkey scope are the real attack boundary behind the simplified relation model. Challenge: This earlier attack uses one leaked bit per signature to recover one subkey, a part of the ML-DSA secret key. Recovering a subkey is not the same as recovering every part of the secret key.</li>
+      <li><strong>Mechanism explainer.</strong> Yuejun Liu, Yongbin Zhou, Shuo Sun, Tianyu Wang, Rui Zhang and Jingdian Ming, “On the Security of Lattice-Based Fiat-Shamir Signatures in the Presence of Randomness Leakage,” IEEE Transactions on Information Forensics and Security, 16, 2021, pp. 1868–1879. <a href="https://doi.org/10.1109/tifs.2020.3045904" target="_blank" rel="noopener noreferrer">doi:10.1109/tifs.2020.3045904</a>. Mechanism explainer: The randomness-leakage model explains how one masking bit can turn public signature data into a secret-dependent constraint.</li>
+      <li><strong>Paper-scale results.</strong> Niklas Paskarbeit, Carsten Schubert, Marian Margraf and Jean-Pierre Seifert, “Statistical Inference from Noisy Randomness Leakage for ML-DSA Attacks,” IACR Cryptology ePrint Archive, Report 2026/1712, 2026. <a href="https://eprint.iacr.org/2026/1712" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Paper-scale results: The later posterior method estimates leakage error rates and weighs noisy observations under its stated statistical model.</li>
+      <li><strong>Implications and countermeasures.</strong> Jean-Sébastien Coron, François Gérard, Tancrède Lepoint, Matthias Trannoy and Rina Zeitoun, “Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024(4), 2024, pp. 335–354. <a href="https://doi.org/10.46586/tches.v2024.i4.335-354" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2024.i4.335-354</a>. Implications and countermeasures: The high-order masked generation and rejection-sampling construction states a probing-model guarantee and its composition limits.</li>
+    </ul>
+  </section>
 
-    <!-- Guided tour card -->
-    <div class="tour-card" id="tour" hidden role="dialog" aria-label="Guided tour" aria-modal="false">
-      <div class="tour-head">
-        <span class="tour-counter" id="tour-step"></span>
-        <button type="button" class="tour-skip" id="tour-skip" aria-label="Skip the tour">Skip ✕</button>
-      </div>
-      <h3 class="tour-title" id="tour-title"></h3>
-      <p class="tour-body" id="tour-body"></p>
-      <div class="tour-nav">
-        <button type="button" class="tour-btn" id="tour-prev">← Prev</button>
-        <button type="button" class="tour-btn primary" id="tour-next">Next →</button>
-      </div>
-    </div>
+<!-- END GENERATED FURTHER READING -->
+
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/">Dilithium Seal</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-dilithium-reject/">Dilithium Reject</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lattice-fault/">Lattice Fault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lwe-hints/">LWE Hints</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/">Syndrome Drain</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
     <footer class="scripture-footer">
-      <p class="related-demos">Related demos: <a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/">dilithium-seal</a> · <a href="https://systemslibrarian.github.io/crypto-lab-dilithium-reject/">dilithium-reject</a> · <a href="https://systemslibrarian.github.io/crypto-lab-lattice-fault/">lattice-fault</a> · <a href="https://systemslibrarian.github.io/crypto-lab-lwe-hints/">lwe-hints</a> · <a href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/">syndrome-drain</a></p>
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

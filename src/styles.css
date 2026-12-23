@@ -124,13 +124,79 @@ summary:focus-visible {
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---- Layout ---- */
-main {
+/* One column holds the strip, <main>, Further reading, Related demos and the footer, so their
+   left and right edges are the same. */
+.page-column {
   max-width: 920px;
   margin: 0 auto;
-  padding: 0 1rem 3rem;
+  padding: 0 1rem;
+}
+main {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+}
+
+/* ---- The exhibit strip (a jump menu to exhibits 01 to 08 and the Challenge) ----
+   --strip-line is the cell boundary: 4.16:1 against the page, 3.80:1 against a cell and 3.27:1
+   against a hovered cell. Each cell draws its own top and left line; the list draws the right and
+   bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--border); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--bg-elev);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-muted); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--bg-elev)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+/* Nine cells in one row need the full column; below it, three rows of three. */
+@media (max-width: 940px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* Each strip target lands under the sticky top bar and the part of the paper headline that shows
+   below it (the headline wraps to more rows on a narrow screen). */
+main > .card { scroll-margin-top: 5.75rem; }
+@media (max-width: 640px) {
+  main > .card { scroll-margin-top: 7.5rem; }
 }
 
 .card {
@@ -158,9 +224,9 @@ main {
 /* The centerpiece gets a brighter frame. */
 .centerpiece { border: 1px solid var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
 
-/* Shared Challenge entry and source-backed reading additions. */
+/* Shared Challenge entry. */
 .challenge-callout {
-  width: min(920px, calc(100% - 2rem));
+  width: min(888px, calc(100% - 2rem)); /* the content column's own edges */
   margin: 0 auto 1.25rem;
   border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
   border-radius: 12px;
@@ -175,33 +241,12 @@ main {
 }
 .challenge-callout a:hover { text-decoration: underline; }
 .challenge-callout a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.challenge-shell { scroll-margin-top: 5rem; }
 /* The lab's inline-code chip must not box the worked program or the values in the game record,
    and the code font must not draw ->, <= or == as one sign. */
 #challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
 #challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
 #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 .challenge-loading { color: var(--text-muted); }
-.reading-section {
-  width: min(920px, calc(100% - 2rem));
-  margin: 0 auto 2.5rem;
-  padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg-elev);
-  box-shadow: var(--shadow);
-}
-.reading-section h2 { margin-top: 0; }
-.reading-list { margin: 1rem 0 0; padding-left: 1.4rem; }
-.reading-list li + li { margin-top: 1.1rem; }
-.reading-refs { display: block; color: var(--accent); font-weight: 750; }
-.reading-why { margin: .35rem 0 0; color: var(--text-muted); }
-.reading-section a { color: var(--accent); overflow-wrap: anywhere; }
-@media (max-width: 560px) {
-  .challenge-callout,
-  .reading-section { width: calc(100% - 1rem); }
-}
-
 /* ---- Badges ---- */
 .badge {
   display: inline-block;
@@ -573,17 +618,39 @@ td { font-variant-numeric: tabular-nums; }
   scroll-margin: 90px;
 }
 
-/* ---- Scripture footer (Part D) ---- */
-.scripture-footer {
-  border-top: 1px solid var(--border);
-  margin-top: 2.5rem;
-  padding: 1.5rem 1rem;
-  text-align: center;
-  color: var(--text-muted);
-  font-style: italic;
-  font-size: 0.9rem;
+/* ---- The end of the page: Further reading, Related demos, the scripture footer ---- */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
 }
-.scripture-footer p { max-width: 640px; margin: 0 auto; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-muted); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 
 /* ---- Sticky headline (the paper's measured result) ---- */
 .sticky-headline {
@@ -597,7 +664,8 @@ td { font-variant-numeric: tabular-nums; }
   gap: 0.5rem 1.25rem;
   padding: 0.5rem 1rem;
   background-color: var(--bg-elev);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   box-shadow: var(--shadow);
   font-variant-numeric: tabular-nums;
 }
@@ -749,7 +817,9 @@ td { font-variant-numeric: tabular-nums; }
   .cand-label { width: auto; text-align: left; }
   .cand-cells { gap: 0.25rem; }
   .cand-cell { min-width: 1.85rem; padding: 0.3rem 0.15rem; }
-  .sticky-headline { gap: 0.4rem 0.8rem; font-size: 0.95rem; }
+  /* The headline is as wide as the column here; the smaller figures keep it at three rows. */
+  .sticky-headline { gap: 0.4rem 0.6rem; padding: 0.5rem; font-size: 0.95rem; }
+  .sh-num { font-size: 1rem; }
 }
 
 @media (max-width: 380px) {

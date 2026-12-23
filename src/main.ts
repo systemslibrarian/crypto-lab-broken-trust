@@ -37,7 +37,6 @@ import {
   ML_DSA_SETS,
   LEAKAGE_INDICES,
 } from './paperData';
-import { readingSectionMarkup } from './reading';
 
 // ---------------------------------------------------------------------------
 // Theme toggle (Part A) — self-contained, writes localStorage['theme'].
@@ -1939,13 +1938,40 @@ function stopPlaying(): void {
 }
 
 // ---------------------------------------------------------------------------
-// Shared Challenge and Further reading additions
+// Exhibit strip and shared Challenge
 // ---------------------------------------------------------------------------
+// The strip underlines the exhibit being read: the last target whose top has reached the place
+// where a jump to it lands (its scroll-margin-top, under the sticky top bar).
+function setupExhibitStrip(): void {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+  const targets = links.map((link) => el<HTMLElement>(link.hash.slice(1)));
+  let frame = 0;
+  const update = (): void => {
+    frame = 0;
+    const line = parseFloat(getComputedStyle(targets[0]).scrollMarginTop) + 8;
+    let current = -1;
+    targets.forEach((target, index) => {
+      if (target.getBoundingClientRect().top <= line) current = index;
+    });
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const schedule = (): void => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  update();
+}
+
 function setupLearningAdditions(): void {
   const challenge = el<HTMLElement>('challenge');
-  const callout = document.querySelector<HTMLAnchorElement>('.challenge-callout a');
-  const reading = el<HTMLElement>('lecture-reading');
-  reading.innerHTML = readingSectionMarkup();
+  // The callout above the exhibit strip, and the strip's last cell.
+  const entries = document.querySelectorAll<HTMLAnchorElement>(
+    '.challenge-callout a, .exhibit-strip-item[href="#challenge"]',
+  );
 
   let mounting: Promise<void> | undefined;
   const mountChallenge = (): Promise<void> => {
@@ -1972,11 +1998,11 @@ function setupLearningAdditions(): void {
   };
 
   window.addEventListener('hashchange', route);
-  callout?.addEventListener('click', () => void mountChallenge());
+  entries.forEach((entry) => entry.addEventListener('click', () => void mountChallenge()));
   route();
 
-  const observer = new IntersectionObserver((entries) => {
-    if (entries.some((entry) => entry.isIntersecting)) {
+  const observer = new IntersectionObserver((seen) => {
+    if (seen.some((entry) => entry.isIntersecting)) {
       observer.disconnect();
       void mountChallenge();
     }
@@ -1989,6 +2015,7 @@ function setupLearningAdditions(): void {
 // ---------------------------------------------------------------------------
 function init(): void {
   setupThemeToggle();
+  setupExhibitStrip();
   setupLearningAdditions();
   readUrlState();
   recompute('end');

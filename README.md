@@ -178,13 +178,6 @@ python3 python/run_game.py python/solutions/multitier_recover.py --trials 20
 python3 -B -m unittest discover -s python/tests
 ```
 
-## Related Demos
-- [crypto-lab-dilithium-seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) — the ML-DSA / FIPS 204 signature scheme this demo attacks, shown in normal operation.
-- [crypto-lab-dilithium-reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/) — ML-DSA rejection sampling, the very defense whose leakage this demo exploits.
-- [crypto-lab-lattice-fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/) — fault injection against ML-KEM/ML-DSA, a sibling lattice-cryptanalysis demo.
-- [crypto-lab-lwe-hints](https://systemslibrarian.github.io/crypto-lab-lwe-hints/) — recovering lattice secrets from partial hints, the same "scarce-leakage" theme.
-- [crypto-lab-syndrome-drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/) — another post-quantum cryptanalysis demo in the suite's attacks family.
-
 ## Build & Test
 
 ```bash
@@ -200,11 +193,33 @@ Python 3.10+.
 
 ## Primary Sources
 
-- **Mechanism explainer.** Yuejun Liu, Yongbin Zhou, Shuo Sun, Tianyu Wang, Rui Zhang and Jingdian Ming, “On the Security of Lattice-Based Fiat-Shamir Signatures in the Presence of Randomness Leakage,” *IEEE Transactions on Information Forensics and Security*, 16, 2021, pp. 1868–1879. [doi:10.1109/tifs.2020.3045904](https://doi.org/10.1109/tifs.2020.3045904)
-- **Mechanism and Challenge.** Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures,” *Lecture Notes in Computer Science*, 2025, pp. 284–316. [doi:10.1007/978-3-031-91820-9_10](https://doi.org/10.1007/978-3-031-91820-9_10)
-- **Live descent, paper results and Challenge.** Carsten Schubert, Niklas Julius Müller, Jean-Pierre Seifert and Marian Margraf, “Descent into Broken Trust: Uncovering ML-DSA Subkeys with Scarce Leakage and Local Optimization,” *IACR Cryptology ePrint Archive*, Report 2026/472, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/472)
-- **Noisy-leakage update.** Niklas Paskarbeit, Carsten Schubert, Marian Margraf and Jean-Pierre Seifert, “Statistical Inference from Noisy Randomness Leakage for ML-DSA Attacks,” *IACR Cryptology ePrint Archive*, Report 2026/1712, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/1712)
-- **Implications and defenses.** Jean-Sébastien Coron, François Gérard, Tancrède Lepoint, Matthias Trannoy and Rina Zeitoun, “Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium,” *IACR Transactions on Cryptographic Hardware and Embedded Systems*, 2024(4), 2024, pp. 335–354. [doi:10.46586/tches.v2024.i4.335-354](https://doi.org/10.46586/tches.v2024.i4.335-354)
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Live multi-tier descent, Paper-scale results, Challenge.** Carsten Schubert, Niklas Julius Müller, Jean-Pierre Seifert and Marian Margraf, “Descent into Broken Trust: Uncovering ML-DSA Subkeys with Scarce Leakage and Local Optimization,” IACR Cryptology ePrint Archive, Report 2026/472, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/472). Live multi-tier descent: The candidate verifier and multi-tier local optimizer are the two mechanisms reconstructed by the toy descent. Paper-scale results: Tables 1–4 supply the parameter-set relation counts, reduction factors and preliminary noisy experiments displayed here. Challenge: The paper checks a candidate subkey using only the leaked relations, and finds the subkey with a multi-tier hill-climbing search that lowers a score. Your program does the same on a dimension-eight toy.
+- **Mechanism explainer, Challenge.** Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures,” Lecture Notes in Computer Science, 2025, pp. 284–316. [doi:10.1007/978-3-031-91820-9_10](https://doi.org/10.1007/978-3-031-91820-9_10). Mechanism explainer: The filter-and-shift construction and subkey scope are the real attack boundary behind the simplified relation model. Challenge: This earlier attack uses one leaked bit per signature to recover one subkey, a part of the ML-DSA secret key. Recovering a subkey is not the same as recovering every part of the secret key.
+- **Mechanism explainer.** Yuejun Liu, Yongbin Zhou, Shuo Sun, Tianyu Wang, Rui Zhang and Jingdian Ming, “On the Security of Lattice-Based Fiat-Shamir Signatures in the Presence of Randomness Leakage,” IEEE Transactions on Information Forensics and Security, 16, 2021, pp. 1868–1879. [doi:10.1109/tifs.2020.3045904](https://doi.org/10.1109/tifs.2020.3045904). Mechanism explainer: The randomness-leakage model explains how one masking bit can turn public signature data into a secret-dependent constraint.
+- **Paper-scale results.** Niklas Paskarbeit, Carsten Schubert, Marian Margraf and Jean-Pierre Seifert, “Statistical Inference from Noisy Randomness Leakage for ML-DSA Attacks,” IACR Cryptology ePrint Archive, Report 2026/1712, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/1712). Paper-scale results: The later posterior method estimates leakage error rates and weighs noisy observations under its stated statistical model.
+- **Implications and countermeasures.** Jean-Sébastien Coron, François Gérard, Tancrède Lepoint, Matthias Trannoy and Rina Zeitoun, “Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024(4), 2024, pp. 335–354. [doi:10.46586/tches.v2024.i4.335-354](https://doi.org/10.46586/tches.v2024.i4.335-354). Implications and countermeasures: The high-order masked generation and rejection-sampling construction states a probing-model guarantee and its composition limits.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json` and is written here and into the page by
+`npm run reading:write`; `docs/doi-verification.json` holds one bibliographic
+record per DOI.
+
+## Related Demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/)
+- [Dilithium Reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/)
+- [Lattice Fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/)
+- [LWE Hints](https://systemslibrarian.github.io/crypto-lab-lwe-hints/)
+- [Syndrome Drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Part of the Crypto-Lab Suite
 

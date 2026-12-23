@@ -1,0 +1,48 @@
+[
+  {
+    "label": "Live multi-tier descent, Paper-scale results, Challenge",
+    "citation": "Carsten Schubert, Niklas Julius Müller, Jean-Pierre Seifert and Marian Margraf, “Descent into Broken Trust: Uncovering ML-DSA Subkeys with Scarce Leakage and Local Optimization,” IACR Cryptology ePrint Archive, Report 2026/472, 2026.",
+    "doi": null,
+    "catalogId": "CL1750",
+    "checkedUtc": "2026-12-13",
+    "officialSource": "https://eprint.iacr.org/2026/472",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Published as an IACR Cryptology ePrint Archive report, which has no DOI.",
+    "note": "Live multi-tier descent: The candidate verifier and multi-tier local optimizer are the two mechanisms reconstructed by the toy descent. Paper-scale results: Tables 1–4 supply the parameter-set relation counts, reduction factors and preliminary noisy experiments displayed here. Challenge: The paper checks a candidate subkey using only the leaked relations, and finds the subkey with a multi-tier hill-climbing search that lowers a score. Your program does the same on a dimension-eight toy."
+  },
+  {
+    "label": "Mechanism explainer, Challenge",
+    "citation": "Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures,” Lecture Notes in Computer Science, 2025, pp. 284–316.",
+    "doi": "10.1007/978-3-031-91820-9_10",
+    "catalogId": "CL948",
+    "checkedUtc": "2026-12-13",
+    "note": "Mechanism explainer: The filter-and-shift construction and subkey scope are the real attack boundary behind the simplified relation model. Challenge: This earlier attack uses one leaked bit per signature to recover one subkey, a part of the ML-DSA secret key. Recovering a subkey is not the same as recovering every part of the secret key."
+  },
+  {
+    "label": "Mechanism explainer",
+    "citation": "Yuejun Liu, Yongbin Zhou, Shuo Sun, Tianyu Wang, Rui Zhang and Jingdian Ming, “On the Security of Lattice-Based Fiat-Shamir Signatures in the Presence of Randomness Leakage,” IEEE Transactions on Information Forensics and Security, 16, 2021, pp. 1868–1879.",
+    "doi": "10.1109/tifs.2020.3045904",
+    "catalogId": "EP2019-0715",
+    "checkedUtc": "2026-12-13",
+    "note": "Mechanism explainer: The randomness-leakage model explains how one masking bit can turn public signature data into a secret-dependent constraint."
+  },
+  {
+    "label": "Paper-scale results",
+    "citation": "Niklas Paskarbeit, Carsten Schubert, Marian Margraf and Jean-Pierre Seifert, “Statistical Inference from Noisy Randomness Leakage for ML-DSA Attacks,” IACR Cryptology ePrint Archive, Report 2026/1712, 2026.",
+    "doi": null,
+    "catalogId": "CL2265",
+    "checkedUtc": "2026-12-13",
+    "officialSource": "https://eprint.iacr.org/2026/1712",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Published as an IACR Cryptology ePrint Archive report, which has no DOI.",
+    "note": "Paper-scale results: The later posterior method estimates leakage error rates and weighs noisy observations under its stated statistical model."
+  },
+  {
+    "label": "Implications and countermeasures",
+    "citation": "Jean-Sébastien Coron, François Gérard, Tancrède Lepoint, Matthias Trannoy and Rina Zeitoun, “Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024(4), 2024, pp. 335–354.",
+    "doi": "10.46586/tches.v2024.i4.335-354",
+    "catalogId": "CL739",
+    "checkedUtc": "2026-12-13",
+    "note": "Implications and countermeasures: The high-order masked generation and rejection-sampling construction states a probing-model guarantee and its composition limits."
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "checkedUtc": "2026-12-13",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
+  "records": [
+    {
+      "doi": "10.1007/978-3-031-91820-9_10",
+      "title": "One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures",
+      "authors": [
+        "Simon Damm",
+        "Nicolai Kraus",
+        "Alexander May",
+        "Julian Nowakowski",
+        "Jonas Thietke"
+      ],
+      "year": 2025,
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "284-316",
+      "catalogId": "CL948",
+      "citation": "Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures,” Lecture Notes in Computer Science, 2025, pp. 284–316.",
+      "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1109/tifs.2020.3045904",
+      "title": "On the Security of Lattice-Based Fiat-Shamir Signatures in the Presence of Randomness Leakage",
+      "authors": [
+        "Yuejun Liu",
+        "Yongbin Zhou",
+        "Shuo Sun",
+        "Tianyu Wang",
+        "Rui Zhang",
+        "Jingdian Ming"
+      ],
+      "year": 2021,
+      "venue": "IEEE Transactions on Information Forensics and Security, 16",
+      "pages": "1868-1879",
+      "catalogId": "EP2019-0715",
+      "citation": "Yuejun Liu, Yongbin Zhou, Shuo Sun, Tianyu Wang, Rui Zhang and Jingdian Ming, “On the Security of Lattice-Based Fiat-Shamir Signatures in the Presence of Randomness Leakage,” IEEE Transactions on Information Forensics and Security, 16, 2021, pp. 1868–1879.",
+      "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.46586/tches.v2024.i4.335-354",
+      "title": "Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium",
+      "authors": [
+        "Jean-Sébastien Coron",
+        "François Gérard",
+        "Tancrède Lepoint",
+        "Matthias Trannoy",
+        "Rina Zeitoun"
+      ],
+      "year": 2024,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024(4)",
+      "pages": "335-354",
+      "catalogId": "CL739",
+      "citation": "Jean-Sébastien Coron, François Gérard, Tancrède Lepoint, Matthias Trannoy and Rina Zeitoun, “Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024(4), 2024, pp. 335–354.",
+      "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    }
+  ]
+}
