@@ -144,15 +144,38 @@ npm install
 npm run dev
 ```
 
-## Python Challenge kit
+## Challenge: recover the toy subkey
 
-The downloadable `python/` kit mirrors the browser game without dependencies. It
-contains the oracle, shared fixture, starter, worked solution, runner, tests and
-the same byte helpers available in the browser.
+The Challenge panel at the end of the page lets students write the attack in
+Python and measure it in their browser.
+
+- **What the program gets.** `oracle.info(None)` returns the public numbers of
+  the toy model. `oracle.relations(None)` returns five byte strings with 5,000
+  relations of 10 bytes: eight entries of a public vector `a` (each -1, 0 or 1),
+  a threshold `tau` from -24 to 24 and one leaked bit, which is 1 exactly when
+  `⟨a, s⟩ ≥ tau`. Negative numbers are bytes from 128 to 255 (255 is -1). Each
+  method may be called once per game, and each game may take at most 4 seconds.
+- **What it returns.** `def recover(oracle) -> bytes:` returns eight bytes, one
+  per coefficient of the secret `s` (each from -2 to 2; -1 is 255, -2 is 254).
+- **How a game is won.** Every game draws a new nonzero secret and 5,000 new
+  noiseless relations from fresh random seeds. Only the exact secret wins. Any
+  other allowed vector is a loss. A coefficient outside -2 to 2, the zero
+  vector, a wrong length, a wrong call or more than 4 seconds ends the game as an
+  error, which is never a win.
+- **Predicted results.** A random guess wins about once in 390,624 games. The
+  worked multi-tier search wins about 997 games in 1,000 (8,971 of 9,000 in a
+  simulation). The same search with every leaked bit set to 1 wins only by
+  chance. In this toy, checking all 390,624 vectors also works; a real ML-DSA
+  subkey has 256 coefficients, far too many for that.
+- **The kit.** The downloadable `python/` kit plays the same game on your own
+  computer with the Python standard library only. It runs the student program in
+  a separate process, as the page does, and decides every answer as the page
+  does. See [`python/README.md`](python/README.md).
 
 ```bash
+python3 python/run_game.py python/starters/recover.py
 python3 python/run_game.py python/solutions/multitier_recover.py --trials 20
-python3 -m unittest discover -s python/tests -v
+python3 -B -m unittest discover -s python/tests
 ```
 
 ## Related Demos
@@ -165,14 +188,15 @@ python3 -m unittest discover -s python/tests -v
 ## Build & Test
 
 ```bash
-npm test        # run the pinned toy invariants + paper-transcription guards
+npm test        # the pinned toy invariants, paper-transcription guards and the Python kit's tests
 npm run build   # production build into dist/
 npm run preview # preview the production build
 npm run test:a11y # production browser, claims and accessibility suite
 ```
 
-The rollout adds 49 Vitest checks, 5 dependency-free Python-kit checks and 37
-production-browser checks. Requires Node 20+.
+`npm test` runs 55 Vitest checks and the 15 dependency-free Python-kit checks;
+`npm run test:a11y` runs 44 production-browser checks. Requires Node 20+ and
+Python 3.10+.
 
 ## Primary Sources
 

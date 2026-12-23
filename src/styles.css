@@ -176,6 +176,11 @@ main {
 .challenge-callout a:hover { text-decoration: underline; }
 .challenge-callout a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .challenge-shell { scroll-margin-top: 5rem; }
+/* The lab's inline-code chip must not box the worked program or the values in the game record,
+   and the code font must not draw ->, <= or == as one sign. */
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 .challenge-loading { color: var(--text-muted); }
 .reading-section {
   width: min(920px, calc(100% - 2rem));

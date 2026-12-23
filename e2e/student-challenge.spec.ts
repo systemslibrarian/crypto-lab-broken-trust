@@ -20,6 +20,10 @@ async function runBatch(page: Page, trials = 10): Promise<number> {
   return Number(await page.locator('#student-wins').textContent());
 }
 
+// The worked solution with its key idea removed: every leaked bit is replaced by 1 before scoring.
+const CONTROL_FROM = 'rows.append(tuple(signed(value) for value in chunk[offset:offset + 9]) + (chunk[offset + 9],))';
+const CONTROL_TO = 'rows.append(tuple(signed(value) for value in chunk[offset:offset + 9]) + (1,))';
+
 test.describe('Python Challenge', () => {
   test.setTimeout(300_000);
 
@@ -56,6 +60,89 @@ test.describe('Python Challenge', () => {
     await expect(page.locator('#student-trial')).toContainText('Toy subkey recovered');
     await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    oracle.info(None)\n    oracle.relations(None)\n    return bytes([1, 0, 0, 0, 0, 0, 0, 0])\n');
     expect(await runBatch(page)).toBe(0);
+  });
+
+  test('the starter runs and loses, and the worked search loses without the leaked bits', async ({ page }) => {
+    await enter(page);
+    await expect(page.locator('#student-code')).toHaveValue(/# TODO/);
+    expect(await runBatch(page)).toBe(0);
+    await expect(page.locator('#student-trial')).toContainText('Candidate subkey rejected');
+    await loadWorked(page);
+    const worked = await page.locator('#student-code').inputValue();
+    const control = worked.replace(CONTROL_FROM, CONTROL_TO);
+    expect(control).not.toBe(worked);
+    await page.locator('#student-code').fill(control);
+    // Without the bits the score does not depend on the secret, so the answer does not either:
+    // each game wins with probability at most 1/390,624, and 10 games all lose.
+    expect(await runBatch(page)).toBe(0);
+  });
+
+  test('the game record shows a short summary of the relations, not 50,000 bytes', async ({ page }) => {
+    await enter(page);
+    await loadWorked(page);
+    await page.locator('#student-step').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 180_000 });
+    await expect(page.locator('#student-trace .student-query')).toHaveCount(2);
+    await expect(page.locator('#student-trace .student-query').nth(1)).toContainText('5 byte strings, 50,000 bytes in all: 5,000 relations of 10 bytes each. First relation 1: a = [');
+    expect((await page.locator('#student-trace').innerText()).length).toBeLessThan(1_500);
+  });
+
+  test('misuse ends the game with a message that names the broken rule', async ({ page }) => {
+    await enter(page);
+    const guess = '    return bytes([1, 0, 0, 0, 0, 0, 0, 0])\n';
+    for (const [source, message] of [
+      [`def recover(oracle) -> bytes:\n    oracle.info(1)\n${guess}`, 'Call info(None).'],
+      [`def recover(oracle) -> bytes:\n    try:\n        oracle.relations()\n    except Exception:\n        pass\n${guess}`, 'Call relations(None).'],
+      [`def recover(oracle) -> bytes:\n    oracle.info(None)\n    oracle.info(None)\n${guess}`, 'This game allows at most 1 calls to its public helper oracles.'],
+      ['def recover(oracle) -> bytes:\n    oracle.relations(None)\n    return [1, -1, 0, 0, 0, 0, 0, 0]\n', 'byte 1 is not a whole number from 0 to 255'],
+      ['def recover(oracle) -> bytes:\n    oracle.relations(None)\n    return bytes(9)\n', 'must be exactly 8 bytes, but you sent 9'],
+      ['def recover(oracle) -> bytes:\n    oracle.relations(None)\n    return bytes([3, 0, 0, 0, 0, 0, 0, 0])\n', 'must be in [-2, 2]: each byte must be 0, 1, 2, 254 (-2) or 255 (-1), but byte 0 is 3.'],
+      ['def recover(oracle) -> bytes:\n    oracle.relations(None)\n    return bytes(8)\n', 'The recovered vector must be nonzero'],
+    ] as const) {
+      await page.locator('#student-code').fill(source);
+      await page.locator('#student-run').click();
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+      await expect(page.locator('#student-state')).toContainText(message);
+      await expect(page.locator('#student-completed')).toHaveText('0');
+    }
+    // A list of byte values and a bytearray are accepted, as in the kit.
+    await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    oracle.relations(None)\n    return bytearray([255, 1, 0, 0, 0, 0, 0, 0])\n');
+    expect(await runBatch(page)).toBe(0);
+  });
+
+  test('the panel fits 380 px without anything sticking out to the side', async ({ page }) => {
+    await page.setViewportSize({ width: 380, height: 900 });
+    await enter(page);
+    await loadWorked(page);
+    await page.locator('#student-step').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 180_000 });
+    const outside = await page.locator('#challenge').evaluate((panel) => {
+      const width = document.documentElement.clientWidth;
+      const clipped = (element: Element): boolean => {
+        for (let parent = element.parentElement; parent && parent !== panel; parent = parent.parentElement) {
+          if (['auto', 'scroll', 'hidden', 'clip'].includes(getComputedStyle(parent).overflowX)) return true;
+        }
+        return false;
+      };
+      return [...panel.querySelectorAll('*')]
+        .filter((element) => element.getClientRects().length > 0 && element.getBoundingClientRect().right > width + 0.5 && !clipped(element))
+        .map((element) => `${element.tagName.toLowerCase()}#${element.id}`);
+    });
+    expect(outside).toEqual([]);
+    const select = page.locator('#student-exercise');
+    if (await select.count()) {
+      const fits = await select.evaluate((element) => {
+        const probe = document.createElement('span');
+        const style = getComputedStyle(element);
+        probe.style.font = style.font;
+        probe.textContent = (element as HTMLSelectElement).selectedOptions[0]?.textContent ?? '';
+        document.body.append(probe);
+        const text = probe.getBoundingClientRect().width;
+        probe.remove();
+        return text + 40 <= element.getBoundingClientRect().width;
+      });
+      expect(fits).toBe(true);
+    }
   });
 
   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicate submissions are ignored', async ({ page }) => {

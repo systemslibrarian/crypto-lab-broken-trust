@@ -7,10 +7,10 @@
     "dev": "vite",
     "build": "npm run test:publish-request && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "vitest run && npm run test:python",
     "test:watch": "vitest",
     "test:a11y": "playwright test",
-    "test:python": "python3 -m unittest discover -s python/tests -v",
+    "test:python": "python3 -B -m unittest discover -s python/tests",
     "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
     "deploy": "gh workflow run deploy.yml --repo systemslibrarian/crypto-lab-broken-trust --ref main",
     "test:publish-request": "node --test tests/publish-request.node.mjs"

@@ -16,6 +16,8 @@ import {
 } from '../model';
 
 export const CHALLENGE_RELATIONS = 5_000;
+export const RECORD_WIDTH = 10;
+export const RECORDS_PER_CHUNK = 1_000;
 
 export interface RecoverPlatform {
   randomBytes(length: number): Uint8Array;
@@ -44,13 +46,12 @@ function encoded(value: number): number {
 }
 
 /** Five bounded wire chunks. Each ten-byte record is a[0..8), tau, bit. */
-function publicRelations(relations: readonly Relation[]): WireValue {
-  const recordsPerChunk = 1_000;
-  return Array.from({ length: Math.ceil(relations.length / recordsPerChunk) }, (_, chunkIndex) => {
-    const records = relations.slice(chunkIndex * recordsPerChunk, (chunkIndex + 1) * recordsPerChunk);
-    const chunk = new Uint8Array(records.length * 10);
+function publicRelations(relations: readonly Relation[]): Uint8Array[] {
+  return Array.from({ length: Math.ceil(relations.length / RECORDS_PER_CHUNK) }, (_, chunkIndex) => {
+    const records = relations.slice(chunkIndex * RECORDS_PER_CHUNK, (chunkIndex + 1) * RECORDS_PER_CHUNK);
+    const chunk = new Uint8Array(records.length * RECORD_WIDTH);
     records.forEach(({ a, tau, bit }, recordIndex) => {
-      const offset = recordIndex * 10;
+      const offset = recordIndex * RECORD_WIDTH;
       a.forEach((coefficient, index) => { chunk[offset + index] = encoded(coefficient); });
       chunk[offset + 8] = encoded(tau);
       chunk[offset + 9] = bit;
@@ -59,13 +60,30 @@ function publicRelations(relations: readonly Relation[]): WireValue {
   });
 }
 
+function describeRecord(relation: Relation, index: number): string {
+  return `relation ${index.toLocaleString('en-US')}: a = [${relation.a.join(', ')}], tau = ${relation.tau}, bit = ${relation.bit}`;
+}
+
+/**
+ * The game record shows the relations call as a short summary. Printed in full,
+ * its 50,000 bytes would fill the panel with 100,000 hex digits.
+ */
+export function relationsSummary(relations: readonly Relation[]): string {
+  const chunks = Math.ceil(relations.length / RECORDS_PER_CHUNK);
+  const first = relations[0];
+  const last = relations[relations.length - 1];
+  const ends = first && last ? ` First ${describeRecord(first, 1)}. Last ${describeRecord(last, relations.length)}.` : '';
+  return `${chunks} byte strings, ${(relations.length * RECORD_WIDTH).toLocaleString('en-US')} bytes in all: ${relations.length.toLocaleString('en-US')} relations of ${RECORD_WIDTH} bytes each.${ends}`;
+}
+
 function decodeCandidate(bytes: Uint8Array): number[] {
   const candidate = Array.from(bytes, (byte) => (byte < 128 ? byte : byte - 256));
+  const outside = candidate.findIndex((coefficient) => coefficient < -TOY_ETA || coefficient > TOY_ETA);
   if (candidate.some((coefficient) => coefficient < -TOY_ETA || coefficient > TOY_ETA)) {
-    throw new TypeError(`Every recovered coefficient must be in [-${TOY_ETA}, ${TOY_ETA}].`);
+    throw new TypeError(`Every recovered coefficient must be in [-${TOY_ETA}, ${TOY_ETA}]: each byte must be 0, 1, 2, 254 (-2) or 255 (-1), but byte ${outside} is ${bytes[outside]}.`);
   }
   if (candidate.every((coefficient) => coefficient === 0)) {
-    throw new TypeError('The recovered vector must be nonzero.');
+    throw new TypeError('The recovered vector must be nonzero: the secret toy subkey is never all zeros.');
   }
   return candidate;
 }
@@ -76,7 +94,7 @@ export function createRecoverChallenge(platform: RecoverPlatform = webPlatform):
   const instance = makeToyInstance(u32(seeds, 0));
   const relations = makeRelations(instance, CHALLENGE_RELATIONS, 0, u32(seeds, 4));
 
-  return createBudgetedGame({
+  const game = createBudgetedGame({
     budget: 1,
     publicLimit: 1,
     methods: {
@@ -90,7 +108,7 @@ export function createRecoverChallenge(platform: RecoverPlatform = webPlatform):
             search_bound: TOY_BOUND,
             modulus: TOY_Q,
             relation_count: CHALLENGE_RELATIONS,
-            record_width: 10,
+            record_width: RECORD_WIDTH,
             chunk_count: 5,
             noise_probability: 0,
           };
@@ -114,8 +132,8 @@ export function createRecoverChallenge(platform: RecoverPlatform = webPlatform):
         won,
         title: won ? 'Toy subkey recovered' : 'Candidate subkey rejected',
         detail: won
-          ? 'All eight signed coefficients exactly match this trial’s fresh hidden toy subkey.'
-          : 'The returned vector does not exactly match the fresh hidden toy subkey.',
+          ? 'Your eight coefficients are exactly the secret toy subkey of this game.'
+          : 'Your vector is not the secret toy subkey of this game. Only an exact match wins.',
         record: {
           exact_match: won,
           dimension: TOY_N,
@@ -125,4 +143,15 @@ export function createRecoverChallenge(platform: RecoverPlatform = webPlatform):
       };
     },
   });
+  const summary = relationsSummary(relations);
+  return {
+    ...game,
+    async finish(answer) {
+      const outcome = await game.finish(answer);
+      return {
+        ...outcome,
+        queries: outcome.queries.map((query) => (query.method === 'relations' ? { ...query, output: summary } : query)),
+      };
+    },
+  };
 }

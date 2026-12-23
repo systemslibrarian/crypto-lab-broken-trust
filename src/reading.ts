@@ -61,8 +61,8 @@ export const READING_DATA = {
       { paper: 'masking', why: 'The high-order masked generation and rejection-sampling construction states a probing-model guarantee and its composition limits.' },
     ],
     challenge: [
-      { paper: 'descent', why: 'The public relation score and multi-tier search motivate the exact toy-secret recovery program students write.' },
-      { paper: 'oneBit', why: 'The subkey-recovery scope keeps the classroom result from being presented as automatic recovery of every ML-DSA secret component.' },
+      { paper: 'descent', why: 'The paper checks a candidate subkey using only the leaked relations, and finds the subkey with a multi-tier hill-climbing search that lowers a score. Your program does the same on a dimension-eight toy.' },
+      { paper: 'oneBit', why: 'This earlier attack uses one leaked bit per signature to recover one subkey, a part of the ML-DSA secret key. Recovering a subkey is not the same as recovering every part of the secret key.' },
     ],
   },
   labels: {

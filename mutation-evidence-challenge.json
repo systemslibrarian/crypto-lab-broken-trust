@@ -1,113 +1,155 @@
 {
-  "recordedAt": "2026-12-13T08:31:45.905Z",
+  "recordedAt": "2026-12-23T13:25:20.858Z",
   "baselinePassed": true,
-  "baselineArtifactSha256": "c560693ceda0dff13f52e933b9691d787a99ac4fa3800e79e6bb14e7089cbecc",
-  "sourceSha256": "22a3a8c223265ef2fa402dd1b2892f226dd7cf76b527367a4843c63660635265",
+  "baselineArtifactSha256": "c98bd44ab0fd0b2a12cedcdf9f033ccbd6266a679b21ad12be170689b4f220b4",
+  "sourceSha256": "cb1de208facc1d0c93c0d689df54df5cdc54a1bf9b4a2c6cab4fe7db27a972a3",
   "mutations": [
     {
       "name": "exact match inverted",
       "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
-      "mutantArtifactSha256": "4d50741c1ec2d3ea5b236e4c0b5b229119532df6cb610139dd8513e98411183b",
+      "mutantArtifactSha256": "68d0b065693f71123c21419aada81b8642cc81df836a19dea2b66bd018421dd8",
       "killed": true
     },
     {
       "name": "every allowed vector accepted",
       "owner": "rejects a wrong allowed vector rather than accepting consistency alone",
-      "mutantArtifactSha256": "655d9069989ae82e2180d5896e534fdd43bfbbd77702e8d5b8945ef42f18be1d",
+      "mutantArtifactSha256": "fe92fcb7ce967cac6c3f20ada7d4128cc60914241d07fd177cf95474b984ef30",
       "killed": true
     },
     {
       "name": "nine-byte recovery accepted",
       "owner": "fails closed on malformed, out-of-range and zero vectors",
-      "mutantArtifactSha256": "ab32ae84264fc738b4a910d3f122db3654a904d850db9d1f10d76d3ba98350a6",
+      "mutantArtifactSha256": "395c7a753609c2561a436a6587151b0ed95bfe8e9deb0ed276747d6b59f97f60",
       "killed": true
     },
     {
       "name": "coefficient range guard disabled",
       "owner": "fails closed on malformed, out-of-range and zero vectors",
-      "mutantArtifactSha256": "da8db069754c59ac161310cf487fcd7fb309d589a8379a2f1d67a941256e52b0",
+      "mutantArtifactSha256": "5b6f0edb5ff596ff960a7dad57dccdedfc9e81bd477947ee9561a8d291f65416",
       "killed": true
     },
     {
       "name": "zero vector accepted",
       "owner": "fails closed on malformed, out-of-range and zero vectors",
-      "mutantArtifactSha256": "3859af0e3ad38fd6a10a698876e2f0897fc21860c9a730880911f9e01f26ded9",
+      "mutantArtifactSha256": "1ef8b9c517156b4f26ad45143e64737baee1c1d19a1465c98fac2c8862925c4c",
       "killed": true
     },
     {
       "name": "noisy relations substituted",
       "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
-      "mutantArtifactSha256": "f64c936bbd8d92ed29d61d3527f0f8d8a812c9b87d6428fc0915e9f85f1627c7",
+      "mutantArtifactSha256": "278d8f25b1afee83d6c8173e9f6ab63600a48e65c3cab213c3aa04e50ab05f12",
       "killed": true
     },
     {
       "name": "instance seed shifted",
       "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
-      "mutantArtifactSha256": "da502cc790df364eb2e8117b09dd948ab25eb12437d9d52df8ae182294cbf9ac",
+      "mutantArtifactSha256": "692239eba808c22566528f51c6f84a8f3507c2549a676cf3970fab44016c29c2",
       "killed": true
     },
     {
       "name": "relation seed shifted",
       "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
-      "mutantArtifactSha256": "ce1e6a0e0b61a2737a2d7ea36b8dd81e8727e477770c3c0f056e05c56802aeb3",
+      "mutantArtifactSha256": "a865a7063ca347af5880b06afa98f026cc1015cfe85f545ffdaebb69bd6a03b1",
       "killed": true
     },
     {
       "name": "last relation omitted",
       "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
-      "mutantArtifactSha256": "e33bded8f3d78b3fd7419bd405527a1dc1205c0bea1386a6c249aff42f7ba2bf",
+      "mutantArtifactSha256": "2e1fab405550e4e464aa458e330bf576e06f8f99a4b9af18168e3d230ff185b3",
       "killed": true
     },
     {
       "name": "wire chunk boundary changed",
       "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
-      "mutantArtifactSha256": "8691e31bec1eacad55684b525bf6afda51bea89e10a4a772e7162108b9279cc4",
+      "mutantArtifactSha256": "f5b3048eb5e25c260320ff660f1439f2f57bda9f0f4d0eb1f3e67984e7d48263",
       "killed": true
     },
     {
       "name": "signed relation packing corrupted",
       "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
-      "mutantArtifactSha256": "ba766063ba5c029dff15371d354165f080fe092b720bee52f4d46f5afc1ffc49",
+      "mutantArtifactSha256": "1ac5ad20c56dc22198f8fb93efcf41f74a8317824ad426c26f63a0b9ddba739b",
       "killed": true
     },
     {
       "name": "hidden secret leaked by info",
       "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
-      "mutantArtifactSha256": "49dac9f8c84fde09b52344967d13710a72940096d8ea7f5cecf1e23608d2df42",
+      "mutantArtifactSha256": "3b1be5b76dfbfd3a7690ab2e53c1ecddb36cd0e67f2998748397abc3472e8cad",
       "killed": true
     },
     {
       "name": "second relation query permitted",
       "owner": "fails closed on invalid and repeated oracle calls",
-      "mutantArtifactSha256": "658cc1d6e0afb67bebe76b433a39e34de8180b76678047c4bd144504c33574c7",
+      "mutantArtifactSha256": "2544cf06ad8f05ff60876a922e81484ef97eb1756ce4c69481685973b20aa81a",
       "killed": true
     },
     {
       "name": "relations argument ignored",
       "owner": "fails closed on invalid and repeated oracle calls",
-      "mutantArtifactSha256": "163be18de9a8a64382fa18362ad7899efda951a6d0063f12ab63a41c392aaae6",
+      "mutantArtifactSha256": "ae1c76ead420c81cc9b2b68f0058e5e18f167ebb17ca92d93e07862726ce5a73",
       "killed": true
     },
     {
       "name": "info argument ignored",
       "owner": "fails closed on invalid and repeated oracle calls",
-      "mutantArtifactSha256": "fae57bc72dd0a7952874989c215f77b94199d3bf30391ea008410b3e334a2d03",
+      "mutantArtifactSha256": "6aeef87ff5a6f5e74e052c0b01e53ff70cbffb969d3d92b39d8dee585a4f266a",
       "killed": true
     },
     {
       "name": "short random sample accepted",
       "owner": "requires an exact eight-byte random sample from the platform",
-      "mutantArtifactSha256": "ff8f9a8c3a19feef0d85e9114a8e42dfe526e9ff704b7c4a5733d1df4559dadd",
+      "mutantArtifactSha256": "bc9e02f08e7aa936583bee77c08640d14ac28e250f8fbf8a1ef8dabf0309302b",
       "killed": true
     },
     {
       "name": "signed recovery decoding shifted",
       "owner": "independently reproduces the shared fixture and exposes 5,000 copied public records",
-      "mutantArtifactSha256": "fd2b7f2153ff1046b82d1636a89fa9f80a5313fa3530e989795dd634dec884ba",
+      "mutantArtifactSha256": "f42649d8231ea3bd31994d43bc6db79eb55e51d11ef11a321ce17a8a9ea129e7",
+      "killed": true
+    },
+    {
+      "name": "second info call permitted",
+      "owner": "allows one info call per game",
+      "mutantArtifactSha256": "9bf37af884efb71189106daa8617ea9dd8ec7909bc804d090700d4282b81a90a",
+      "killed": true
+    },
+    {
+      "name": "page randomness replaced by zeros",
+      "owner": "draws every page game from crypto.getRandomValues, so each game is new",
+      "mutantArtifactSha256": "30e8291a2bf2ddd502dd558611c5347b34c48de57f20ff9c6ca3ee9afc3b0429",
+      "killed": true
+    },
+    {
+      "name": "last coefficient ignored by the judge",
+      "owner": "wins only when every one of the eight coefficients is right",
+      "mutantArtifactSha256": "62b2272d57df22615f2d1be25f5281aecfba5de2686f8b44658406ff02c37fa7",
+      "killed": true
+    },
+    {
+      "name": "full relation bytes printed in the record",
+      "owner": "explains the result and records only public facts, with the relations as a short summary",
+      "mutantArtifactSha256": "ac2459dde933a626e5453f32615aff1fabdd3839f43b2beebeacc10aa767b52a",
+      "killed": true
+    },
+    {
+      "name": "hidden secret leaked by the record",
+      "owner": "explains the result and records only public facts, with the relations as a short summary",
+      "mutantArtifactSha256": "c0c4f649a2663067bcd2752950ddff4ac3870e7f915a61cc6c360cdefcb8f891",
+      "killed": true
+    },
+    {
+      "name": "win detail text changed",
+      "owner": "explains the result and records only public facts, with the relations as a short summary",
+      "mutantArtifactSha256": "6ff2ceaf4bb3eb56dcd41bd07d62d2c0c5f8327da1b02852c473b3ad67819a2d",
+      "killed": true
+    },
+    {
+      "name": "out-of-range byte not named",
+      "owner": "names the byte that is out of range and explains the zero vector",
+      "mutantArtifactSha256": "d636e8fa24caf1cfe25665c9174d3fdffe99b9e31a0ceabeaa2f05db2e2af285",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "c560693ceda0dff13f52e933b9691d787a99ac4fa3800e79e6bb14e7089cbecc",
+  "restoredArtifactSha256": "c98bd44ab0fd0b2a12cedcdf9f033ccbd6266a679b21ad12be170689b4f220b4",
   "allKilled": true
 }
