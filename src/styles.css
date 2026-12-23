@@ -225,7 +225,8 @@ main > .card { scroll-margin-top: 5.75rem; }
 .centerpiece { border: 1px solid var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
 
 /* Shared Challenge entry. */
-.challenge-callout {
+/* body: the Challenge workspace loads its own .challenge-callout rule later; without it the margin moved the callout off the column. */
+body .challenge-callout {
   width: min(888px, calc(100% - 2rem)); /* the content column's own edges */
   margin: 0 auto 1.25rem;
   border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
